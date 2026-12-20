@@ -1,6 +1,6 @@
 from dataclasses import MISSING, fields
 from logging import getLogger
-from typing import Any, Type, cast
+from typing import Any, cast
 
 from numpy import inf, nan
 from pandas import DataFrame
@@ -11,7 +11,7 @@ from pedon.soilmodel import SoilModel, resolve_soilmodel
 logger = getLogger(__name__)
 
 
-def _get_default_params(sm: Type[SoilModel]) -> DataFrame:
+def _get_default_params(sm: type[SoilModel]) -> DataFrame:
     """Return an empty DataFrame with the same structure as parameter DataFrames."""
     index = [
         f.name
@@ -28,7 +28,7 @@ def _get_default_params(sm: Type[SoilModel]) -> DataFrame:
 
 
 def get_params(
-    sm: Type[SoilModel] | SoilModel | SoilModelNames,
+    sm: type[SoilModel] | SoilModel | SoilModelNames,
 ) -> DataFrame:
     """Get the parameter bounds for a specific soil model."""
     smn, sm_cls = resolve_soilmodel(sm)
@@ -48,8 +48,15 @@ def get_params(
             "k_s": [50.0, 0.001, 100000.0],
             "theta_r": [0.02, 0.0, 0.2],
             "theta_s": [0.4, 0.2, 0.5],
-            "h_b": [0.003, 0.0001, 100.0],
+            "h_b": [1.0, 0.0001, 100.0],
             "l": [1.5, 0.1, 5.0],
+        },
+        "Gardner": {
+            "k_s": [1.0, 1e-8, 1e8],
+            "theta_s": [0.40, 0.05, 1.0],
+            "m": [0.05, 1e-4, 2.0],
+            "c": [0.1, 1e-4, 5.0],
+            "h_b": [1.0, 0.0, 100.0],
         },
         "Panday": {
             "k_s": [50.0, 0.001, 100000.0],

@@ -1,7 +1,7 @@
 from importlib import metadata
 from platform import python_version
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
 
 
 def get_versions() -> dict[str, str]:
