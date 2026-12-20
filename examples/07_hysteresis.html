@@ -5,12 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Hysteresis Model &#8212; pedon 0.1.0 documentation</title>
+    <title>Hysteresis Model &#8212; pedon 0.1.1 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
-    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -107,70 +107,70 @@ compared with the primary drying curve. The van Genuchten shape parameters n and
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">loam_p</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;k_s&quot;</span><span class="p">:</span> <span class="mf">1.915</span><span class="p">,</span>
-    <span class="s2">&quot;theta_r&quot;</span><span class="p">:</span> <span class="mf">0.21</span><span class="p">,</span>
-    <span class="s2">&quot;theta_s&quot;</span><span class="p">:</span> <span class="mf">0.52</span><span class="p">,</span>
-    <span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="mf">1.704</span><span class="p">,</span>
-    <span class="s2">&quot;alpha&quot;</span><span class="p">:</span> <span class="mf">0.015</span><span class="p">,</span>
-    <span class="s2">&quot;xi&quot;</span><span class="p">:</span> <span class="mf">5.33</span><span class="p">,</span>
+    <span class="s2">"k_s"</span><span class="p">:</span> <span class="mf">1.915</span><span class="p">,</span>
+    <span class="s2">"theta_r"</span><span class="p">:</span> <span class="mf">0.21</span><span class="p">,</span>
+    <span class="s2">"theta_s"</span><span class="p">:</span> <span class="mf">0.52</span><span class="p">,</span>
+    <span class="s2">"n"</span><span class="p">:</span> <span class="mf">1.704</span><span class="p">,</span>
+    <span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">0.015</span><span class="p">,</span>
+    <span class="s2">"xi"</span><span class="p">:</span> <span class="mf">5.33</span><span class="p">,</span>
 <span class="p">}</span>
-<span class="n">genk_loam</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Kool</span><span class="p">(</span><span class="n">xi</span><span class="o">=</span><span class="n">loam_p</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;xi&quot;</span><span class="p">),</span> <span class="o">**</span><span class="n">loam_p</span><span class="p">)</span>
+<span class="n">genk_loam</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Kool</span><span class="p">(</span><span class="n">xi</span><span class="o">=</span><span class="n">loam_p</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"xi"</span><span class="p">),</span> <span class="o">**</span><span class="n">loam_p</span><span class="p">)</span>
 <span class="n">gen_loam</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Genuchten</span><span class="p">(</span><span class="o">**</span><span class="n">loam_p</span><span class="p">)</span>
 
 <span class="n">siltysand</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;k_s&quot;</span><span class="p">:</span> <span class="mf">25.92</span><span class="p">,</span>
-    <span class="s2">&quot;theta_r&quot;</span><span class="p">:</span> <span class="mf">0.07</span><span class="p">,</span>
-    <span class="s2">&quot;theta_s&quot;</span><span class="p">:</span> <span class="mf">0.38</span><span class="p">,</span>
-    <span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="mf">2.02</span><span class="p">,</span>
-    <span class="s2">&quot;alpha&quot;</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
-    <span class="s2">&quot;xi&quot;</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
+    <span class="s2">"k_s"</span><span class="p">:</span> <span class="mf">25.92</span><span class="p">,</span>
+    <span class="s2">"theta_r"</span><span class="p">:</span> <span class="mf">0.07</span><span class="p">,</span>
+    <span class="s2">"theta_s"</span><span class="p">:</span> <span class="mf">0.38</span><span class="p">,</span>
+    <span class="s2">"n"</span><span class="p">:</span> <span class="mf">2.02</span><span class="p">,</span>
+    <span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">0.02</span><span class="p">,</span>
+    <span class="s2">"xi"</span><span class="p">:</span> <span class="mf">1.5</span><span class="p">,</span>
 <span class="p">}</span>
-<span class="n">genk_siltysand</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Kool</span><span class="p">(</span><span class="n">xi</span><span class="o">=</span><span class="n">siltysand</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;xi&quot;</span><span class="p">),</span> <span class="o">**</span><span class="n">siltysand</span><span class="p">)</span>
+<span class="n">genk_siltysand</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Kool</span><span class="p">(</span><span class="n">xi</span><span class="o">=</span><span class="n">siltysand</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"xi"</span><span class="p">),</span> <span class="o">**</span><span class="n">siltysand</span><span class="p">)</span>
 <span class="n">gen_siltysand</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Genuchten</span><span class="p">(</span><span class="o">**</span><span class="n">siltysand</span><span class="p">)</span>
 
 <span class="n">siltyloam</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">&quot;k_s&quot;</span><span class="p">:</span> <span class="mf">137.3</span><span class="p">,</span>
-    <span class="s2">&quot;theta_r&quot;</span><span class="p">:</span> <span class="mf">0.03</span><span class="p">,</span>
-    <span class="s2">&quot;theta_s&quot;</span><span class="p">:</span> <span class="mf">0.43</span><span class="p">,</span>
-    <span class="s2">&quot;n&quot;</span><span class="p">:</span> <span class="mf">1.228</span><span class="p">,</span>
-    <span class="s2">&quot;alpha&quot;</span><span class="p">:</span> <span class="mf">0.091</span><span class="p">,</span>
-    <span class="s2">&quot;xi&quot;</span><span class="p">:</span> <span class="mf">5.53</span><span class="p">,</span>
+    <span class="s2">"k_s"</span><span class="p">:</span> <span class="mf">137.3</span><span class="p">,</span>
+    <span class="s2">"theta_r"</span><span class="p">:</span> <span class="mf">0.03</span><span class="p">,</span>
+    <span class="s2">"theta_s"</span><span class="p">:</span> <span class="mf">0.43</span><span class="p">,</span>
+    <span class="s2">"n"</span><span class="p">:</span> <span class="mf">1.228</span><span class="p">,</span>
+    <span class="s2">"alpha"</span><span class="p">:</span> <span class="mf">0.091</span><span class="p">,</span>
+    <span class="s2">"xi"</span><span class="p">:</span> <span class="mf">5.53</span><span class="p">,</span>
 <span class="p">}</span>
-<span class="n">genk_siltyloam</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Kool</span><span class="p">(</span><span class="n">xi</span><span class="o">=</span><span class="n">siltyloam</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">&quot;xi&quot;</span><span class="p">),</span> <span class="o">**</span><span class="n">siltyloam</span><span class="p">)</span>
+<span class="n">genk_siltyloam</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Kool</span><span class="p">(</span><span class="n">xi</span><span class="o">=</span><span class="n">siltyloam</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s2">"xi"</span><span class="p">),</span> <span class="o">**</span><span class="n">siltyloam</span><span class="p">)</span>
 <span class="n">gen_siltyloam</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Genuchten</span><span class="p">(</span><span class="o">**</span><span class="n">siltyloam</span><span class="p">)</span>
 
 <span class="n">f</span><span class="p">,</span> <span class="n">axd</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplot_mosaic</span><span class="p">(</span>
-    <span class="p">[[</span><span class="s2">&quot;Loam&quot;</span><span class="p">,</span> <span class="s2">&quot;SiltySand&quot;</span><span class="p">,</span> <span class="s2">&quot;SiltyLoam&quot;</span><span class="p">]],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span>
+    <span class="p">[[</span><span class="s2">"Loam"</span><span class="p">,</span> <span class="s2">"SiltySand"</span><span class="p">,</span> <span class="s2">"SiltyLoam"</span><span class="p">]],</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="n">sharey</span><span class="o">=</span><span class="kc">True</span>
 <span class="p">)</span>
-<span class="n">axd</span><span class="p">[</span><span class="s2">&quot;Loam&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">&quot;log&quot;</span><span class="p">)</span>
-<span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span><span class="n">gen_loam</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">&quot;Loam&quot;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">&quot;$\alpha$=</span><span class="si">{</span><span class="n">gen_loam</span><span class="o">.</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span><span class="n">genk_loam</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">&quot;Loam&quot;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">&quot;$\alpha_w$=</span><span class="si">{</span><span class="n">genk_loam</span><span class="o">.</span><span class="n">alpha_w</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<span class="n">axd</span><span class="p">[</span><span class="s2">"Loam"</span><span class="p">]</span><span class="o">.</span><span class="n">set_yscale</span><span class="p">(</span><span class="s2">"log"</span><span class="p">)</span>
+<span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span><span class="n">gen_loam</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">"Loam"</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">"$\alpha$=</span><span class="si">{</span><span class="n">gen_loam</span><span class="o">.</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span><span class="n">genk_loam</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">"Loam"</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">"$\alpha_w$=</span><span class="si">{</span><span class="n">genk_loam</span><span class="o">.</span><span class="n">alpha_w</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 <span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span>
-    <span class="n">gen_siltysand</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">&quot;SiltySand&quot;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">&quot;$\alpha$=</span><span class="si">{</span><span class="n">gen_siltysand</span><span class="o">.</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">gen_siltysand</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">"SiltySand"</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">"$\alpha$=</span><span class="si">{</span><span class="n">gen_siltysand</span><span class="o">.</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
 <span class="p">)</span>
 <span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span>
     <span class="n">genk_siltysand</span><span class="p">,</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">&quot;SiltySand&quot;</span><span class="p">],</span>
-    <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">&quot;$\alpha_w$=</span><span class="si">{</span><span class="n">genk_siltysand</span><span class="o">.</span><span class="n">alpha_w</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">"SiltySand"</span><span class="p">],</span>
+    <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">"$\alpha_w$=</span><span class="si">{</span><span class="n">genk_siltysand</span><span class="o">.</span><span class="n">alpha_w</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span>
-    <span class="n">gen_siltyloam</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">&quot;SiltyLoam&quot;</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">&quot;$\alpha$=</span><span class="si">{</span><span class="n">gen_siltyloam</span><span class="o">.</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span>
+    <span class="n">gen_siltyloam</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">"SiltyLoam"</span><span class="p">],</span> <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">"$\alpha$=</span><span class="si">{</span><span class="n">gen_siltyloam</span><span class="o">.</span><span class="n">alpha</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
 <span class="p">)</span>
 <span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span>
     <span class="n">genk_siltyloam</span><span class="p">,</span>
-    <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">&quot;SiltyLoam&quot;</span><span class="p">],</span>
-    <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">&quot;$\alpha_w$=</span><span class="si">{</span><span class="n">genk_siltyloam</span><span class="o">.</span><span class="n">alpha_w</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">,</span>
+    <span class="n">ax</span><span class="o">=</span><span class="n">axd</span><span class="p">[</span><span class="s2">"SiltyLoam"</span><span class="p">],</span>
+    <span class="n">label</span><span class="o">=</span><span class="sa">rf</span><span class="s2">"$\alpha_w$=</span><span class="si">{</span><span class="n">genk_siltyloam</span><span class="o">.</span><span class="n">alpha_w</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="k">for</span> <span class="n">k</span> <span class="ow">in</span> <span class="n">axd</span><span class="p">:</span>
-    <span class="n">axd</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;left&quot;</span><span class="p">)</span>
+    <span class="n">axd</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">k</span><span class="p">,</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"left"</span><span class="p">)</span>
     <span class="n">axd</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mf">0.0</span><span class="p">)</span>
     <span class="n">axd</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([</span><span class="mf">0.0</span><span class="p">,</span> <span class="mf">0.1</span><span class="p">,</span> <span class="mf">0.2</span><span class="p">,</span> <span class="mf">0.3</span><span class="p">,</span> <span class="mf">0.4</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">])</span>
-    <span class="n">axd</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\theta$ (-)&quot;</span><span class="p">)</span>
+    <span class="n">axd</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\theta$ (-)"</span><span class="p">)</span>
     <span class="n">axd</span><span class="p">[</span><span class="n">k</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span>
-        <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mf">0.975</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">&quot;lower right&quot;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">&quot;small&quot;</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span>
+        <span class="n">bbox_to_anchor</span><span class="o">=</span><span class="p">(</span><span class="mf">1.05</span><span class="p">,</span> <span class="mf">0.975</span><span class="p">),</span> <span class="n">loc</span><span class="o">=</span><span class="s2">"lower right"</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="s2">"small"</span><span class="p">,</span> <span class="n">frameon</span><span class="o">=</span><span class="kc">False</span>
     <span class="p">)</span>
-<span class="n">axd</span><span class="p">[</span><span class="s2">&quot;Loam&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">&quot;$\psi$ (cm)&quot;</span><span class="p">)</span>
-<span class="n">_</span> <span class="o">=</span> <span class="n">axd</span><span class="p">[</span><span class="s2">&quot;Loam&quot;</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">1e-1</span><span class="p">,</span> <span class="mf">1e5</span><span class="p">)</span>
+<span class="n">axd</span><span class="p">[</span><span class="s2">"Loam"</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="sa">r</span><span class="s2">"$\psi$ (cm)"</span><span class="p">)</span>
+<span class="n">_</span> <span class="o">=</span> <span class="n">axd</span><span class="p">[</span><span class="s2">"Loam"</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">1e-1</span><span class="p">,</span> <span class="mf">1e5</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

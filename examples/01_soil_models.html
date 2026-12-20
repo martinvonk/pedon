@@ -5,12 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Soil Models &#8212; pedon 0.1.0 documentation</title>
+    <title>Soil Models &#8212; pedon 0.1.1 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
-    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -74,7 +74,7 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># classes for soil models</span>
 <span class="n">soilmodels</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">cls_name</span>
-    <span class="k">for</span> <span class="n">cls_name</span><span class="p">,</span> <span class="n">cls_obj</span> <span class="ow">in</span> <span class="n">inspect</span><span class="o">.</span><span class="n">getmembers</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="s2">&quot;pedon.soilmodel&quot;</span><span class="p">])</span>
+    <span class="k">for</span> <span class="n">cls_name</span><span class="p">,</span> <span class="n">cls_obj</span> <span class="ow">in</span> <span class="n">inspect</span><span class="o">.</span><span class="n">getmembers</span><span class="p">(</span><span class="n">sys</span><span class="o">.</span><span class="n">modules</span><span class="p">[</span><span class="s2">"pedon.soilmodel"</span><span class="p">])</span>
     <span class="k">if</span> <span class="n">inspect</span><span class="o">.</span><span class="n">isclass</span><span class="p">(</span><span class="n">cls_obj</span><span class="p">)</span>
 <span class="p">]</span>
 <span class="n">soilmodels</span>
@@ -143,7 +143,7 @@
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Brooks-Corey</span>
 <span class="n">h_b</span> <span class="o">=</span> <span class="mi">10</span>  <span class="c1"># bubbling pressure [cm]</span>
 <span class="c1"># connectivity parameter [-]</span>
-<span class="n">l</span> <span class="o">=</span> <span class="mf">1.1</span>  <span class="c1"># noqa: E741</span>
+<span class="n">l</span> <span class="o">=</span> <span class="mf">1.1</span>
 
 <span class="n">bro</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Brooks</span><span class="p">(</span>
     <span class="n">k_s</span><span class="o">=</span><span class="n">k_s</span><span class="p">,</span>
@@ -311,18 +311,18 @@
 <span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">curves</span><span class="p">(</span><span class="n">cam</span><span class="p">,</span> <span class="n">axes</span><span class="p">)</span>
 <span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">curves</span><span class="p">(</span><span class="n">bru</span><span class="p">,</span> <span class="n">axes</span><span class="p">)</span>
 <span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">curves</span><span class="p">(</span><span class="n">ger</span><span class="p">,</span> <span class="n">axes</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Soil Water Retention Curve&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Soil Water Retention Curve"</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="o">-</span><span class="mf">0.01</span><span class="p">,</span> <span class="mf">0.5</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylim</span><span class="p">(</span><span class="mf">1e-2</span><span class="p">,</span> <span class="mf">1e6</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_xlabel</span><span class="p">()</span> <span class="o">+</span> <span class="s2">&quot; [-]&quot;</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_ylabel</span><span class="p">()</span> <span class="o">+</span> <span class="s2">&quot; [cm]&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">get_xlabel</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" [-]"</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_ylabel</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" [cm]"</span><span class="p">)</span>
 
-<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">&quot;Hydraulic Conductivity Function&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s2">"Hydraulic Conductivity Function"</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlim</span><span class="p">(</span><span class="mf">1e-10</span><span class="p">,</span> <span class="mf">1e3</span><span class="p">)</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">&quot;&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_ylabel</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span>
 <span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">legend</span><span class="p">()</span>
-<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_xlabel</span><span class="p">()</span> <span class="o">+</span> <span class="s2">&quot; [cm/day]&quot;</span><span class="p">)</span>
+<span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="n">axes</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="o">.</span><span class="n">get_xlabel</span><span class="p">()</span> <span class="o">+</span> <span class="s2">" [cm/day]"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -421,11 +421,11 @@ Example:
 
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">CustomSoilModel</span><span class="p">:</span>
-<span class="w">    </span><span class="sd">&quot;&quot;&quot;Power-law soil model with custom permeability.</span>
+<span class="w">    </span><span class="sd">"""Power-law soil model with custom permeability.</span>
 
 <span class="sd">    A more flexible model that uses power-law relationships for both</span>
 <span class="sd">    water retention and relative permeability.</span>
-<span class="sd">    &quot;&quot;&quot;</span>
+<span class="sd">    """</span>
 
     <span class="n">k_s</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># Saturated hydraulic conductivity [cm/d]</span>
     <span class="n">theta_r</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># Residual water content [-]</span>
@@ -435,7 +435,7 @@ Example:
     <span class="n">power_conductivity</span><span class="p">:</span> <span class="nb">float</span>  <span class="c1"># Power exponent for conductivity</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">theta</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Water content using power law.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Water content using power law."""</span>
         <span class="c1"># Normalized pressure head</span>
         <span class="n">h_norm</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">abs</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">h_ref</span>
 
@@ -443,29 +443,29 @@ Example:
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta_r</span> <span class="o">+</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">theta_s</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta_r</span><span class="p">)</span> <span class="o">*</span> <span class="n">s</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">s</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Effective saturation.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Effective saturation."""</span>
         <span class="k">return</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">theta</span><span class="p">(</span><span class="n">h</span><span class="p">)</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta_r</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">theta_s</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta_r</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">k_r</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Relative permeability.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Relative permeability."""</span>
         <span class="k">if</span> <span class="n">s</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">s</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">s</span><span class="p">(</span><span class="n">h</span><span class="p">)</span>
         <span class="c1"># Custom power law for conductivity</span>
         <span class="k">return</span> <span class="n">s</span><span class="o">**</span><span class="bp">self</span><span class="o">.</span><span class="n">power_conductivity</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">k</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">h</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Hydraulic conductivity.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Hydraulic conductivity."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_s</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">k_r</span><span class="p">(</span><span class="n">h</span><span class="o">=</span><span class="n">h</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="n">s</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">h</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">theta</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Inverse function.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Inverse function."""</span>
         <span class="n">s</span> <span class="o">=</span> <span class="p">(</span><span class="n">theta</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta_r</span><span class="p">)</span> <span class="o">/</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">theta_s</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">theta_r</span><span class="p">)</span>
         <span class="c1"># From: s = 1/(1 + h_norm^power) =&gt; h_norm = (1/s - 1)^(1/power)</span>
         <span class="n">h_norm</span> <span class="o">=</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="n">s</span> <span class="o">-</span> <span class="mf">1.0</span><span class="p">)</span> <span class="o">**</span> <span class="p">(</span><span class="mf">1.0</span> <span class="o">/</span> <span class="bp">self</span><span class="o">.</span><span class="n">power_retention</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">h_norm</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">h_ref</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">plot</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="kc">None</span><span class="p">):</span>
-<span class="w">        </span><span class="sd">&quot;&quot;&quot;Plot the soil water retention curve.&quot;&quot;&quot;</span>
+<span class="w">        </span><span class="sd">"""Plot the soil water retention curve."""</span>
         <span class="k">return</span> <span class="n">pe</span><span class="o">.</span><span class="n">plot</span><span class="o">.</span><span class="n">swrc</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 </pre></div>
 </div>
@@ -500,8 +500,8 @@ Example:
 <div class="prompt highlight-none notranslate"><div class="highlight"><pre><span></span>[18]:
 </pre></div>
 </div>
-<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CustomSoilModel (clay) is a SoilModel: </span><span class="si">{</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">soil_one</span><span class="p">,</span><span class="w"> </span><span class="n">pe</span><span class="o">.</span><span class="n">SoilModel</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;CustomSoilModel (sand) is a SoilModel: </span><span class="si">{</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">soil_two</span><span class="p">,</span><span class="w"> </span><span class="n">pe</span><span class="o">.</span><span class="n">SoilModel</span><span class="p">)</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
+<div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CustomSoilModel (clay) is a SoilModel: </span><span class="si">{</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">soil_one</span><span class="p">,</span><span class="w"> </span><span class="n">pe</span><span class="o">.</span><span class="n">SoilModel</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"CustomSoilModel (sand) is a SoilModel: </span><span class="si">{</span><span class="nb">isinstance</span><span class="p">(</span><span class="n">soil_two</span><span class="p">,</span><span class="w"> </span><span class="n">pe</span><span class="o">.</span><span class="n">SoilModel</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>

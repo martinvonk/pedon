@@ -5,12 +5,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Soil Parameter Datasets &#8212; pedon 0.1.0 documentation</title>
+    <title>Soil Parameter Datasets &#8212; pedon 0.1.1 documentation</title>
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=5ecbeea2" />
     <link rel="stylesheet" type="text/css" href="../_static/basic.css?v=b08954a9" />
     <link rel="stylesheet" type="text/css" href="../_static/alabaster.css?v=27fed22d" />
     <link rel="stylesheet" type="text/css" href="../_static/nbsphinx-code-cells.css?v=2aa19091" />
-    <script src="../_static/documentation_options.js?v=01f34227"></script>
+    <script src="../_static/documentation_options.js?v=a58bc63e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script crossorigin="anonymous" integrity="sha256-Ae2Vz/4ePdIu6ZyI/5ZGsYnb+m0JlOmKPjt6XZ9JJkA=" src="https://cdnjs.cloudflare.com/ajax/libs/require.js/2.3.4/require.min.js"></script>
@@ -144,8 +144,8 @@
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># get the HYDRUS sand</span>
 <span class="n">soil</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Soil</span><span class="p">(</span>
-    <span class="n">name</span><span class="o">=</span><span class="s2">&quot;Sand&quot;</span><span class="p">,</span>
-<span class="p">)</span><span class="o">.</span><span class="n">from_name</span><span class="p">(</span><span class="n">sm</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">Genuchten</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">&quot;HYDRUS&quot;</span><span class="p">)</span>
+    <span class="n">name</span><span class="o">=</span><span class="s2">"Sand"</span><span class="p">,</span>
+<span class="p">)</span><span class="o">.</span><span class="n">from_name</span><span class="p">(</span><span class="n">sm</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">Genuchten</span><span class="p">,</span> <span class="n">source</span><span class="o">=</span><span class="s2">"HYDRUS"</span><span class="p">)</span>
 <span class="n">soil</span>
 </pre></div>
 </div>
@@ -172,7 +172,7 @@ Soil(name=&#39;Sand&#39;, model=Genuchten(k_s=np.float64(712.8), theta_r=np.floa
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># get from the Staring series</span>
-<span class="n">pe</span><span class="o">.</span><span class="n">Soil</span><span class="p">(</span><span class="s2">&quot;O18&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">from_staring</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="s2">&quot;2001&quot;</span><span class="p">)</span>
+<span class="n">pe</span><span class="o">.</span><span class="n">Soil</span><span class="p">(</span><span class="s2">"O18"</span><span class="p">)</span><span class="o">.</span><span class="n">from_staring</span><span class="p">(</span><span class="n">year</span><span class="o">=</span><span class="s2">"2001"</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -193,13 +193,13 @@ Soil(name=&#39;O18&#39;, model=Genuchten(k_s=np.float64(35.95), theta_r=np.float
 </pre></div>
 </div>
 <div class="input_area highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># get for both genuchten and brooks from VS2D dataset</span>
-<span class="n">ls_gen</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Soil</span><span class="p">(</span><span class="s2">&quot;Limon Silt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">from_name</span><span class="p">(</span><span class="n">sm</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">Genuchten</span><span class="p">)</span>
-<span class="n">ls_bro</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Soil</span><span class="p">(</span><span class="s2">&quot;Limon Silt&quot;</span><span class="p">)</span><span class="o">.</span><span class="n">from_name</span><span class="p">(</span><span class="n">sm</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">Brooks</span><span class="p">)</span>
+<span class="n">ls_gen</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Soil</span><span class="p">(</span><span class="s2">"Limon Silt"</span><span class="p">)</span><span class="o">.</span><span class="n">from_name</span><span class="p">(</span><span class="n">sm</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">Genuchten</span><span class="p">)</span>
+<span class="n">ls_bro</span> <span class="o">=</span> <span class="n">pe</span><span class="o">.</span><span class="n">Soil</span><span class="p">(</span><span class="s2">"Limon Silt"</span><span class="p">)</span><span class="o">.</span><span class="n">from_name</span><span class="p">(</span><span class="n">sm</span><span class="o">=</span><span class="n">pe</span><span class="o">.</span><span class="n">Brooks</span><span class="p">)</span>
 
 <span class="n">ax</span> <span class="o">=</span> <span class="n">ls_gen</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">plot</span><span class="p">()</span>
 <span class="n">ls_bro</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">ax</span><span class="o">=</span><span class="n">ax</span><span class="p">)</span>
 <span class="n">handles</span><span class="p">,</span> <span class="n">labels</span> <span class="o">=</span> <span class="n">ax</span><span class="o">.</span><span class="n">get_legend_handles_labels</span><span class="p">()</span>
-<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">&quot;</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2">)&quot;</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="n">ls_gen</span><span class="p">,</span> <span class="n">ls_bro</span><span class="p">]]</span>
+<span class="n">labels</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">model</span><span class="o">.</span><span class="vm">__class__</span><span class="o">.</span><span class="vm">__name__</span><span class="si">}</span><span class="s2"> (</span><span class="si">{</span><span class="n">x</span><span class="o">.</span><span class="n">source</span><span class="si">}</span><span class="s2">)"</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">[</span><span class="n">ls_gen</span><span class="p">,</span> <span class="n">ls_bro</span><span class="p">]]</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">handles</span><span class="p">,</span> <span class="n">labels</span><span class="p">)</span>
 <span class="n">ax</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="n">ls_gen</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 </pre></div>
