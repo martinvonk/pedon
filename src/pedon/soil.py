@@ -11,16 +11,23 @@ from numpy import (
     append,
     array,
     asarray,
+    clip,
     cos,
+    diag,
     divide,
     exp,
     full,
+    isfinite,
     log,
     log10,
     multiply,
     nan,
+    nanmax,
     ndarray,
+    sqrt,
+    where,
 )
+from numpy.linalg import LinAlgError, inv
 from pandas import DataFrame, isna, read_csv
 from scipy.optimize import fixed_point, least_squares
 
@@ -181,6 +188,12 @@ class SoilSample:
             - Requires theta and k (and optionally h) to be set.
             - If k_s is provided it will be fixed during optimization.
             - Input/outputs and bounds are expected in the units used by the soil model.
+            - Non-finite (NaN/inf) entries in theta and k are excluded from the fit
+              by replacing them with neutral values and zeroing their weights.
+            - The returned model instance carries `covariance_` and `param_sd_`
+              attributes holding the linearized parameter covariance matrix and
+              the parameter standard deviations (NaN arrays if the covariance
+              could not be computed).
 
         References
         ----------
@@ -199,15 +212,22 @@ class SoilSample:
         k = asarray(self.k, dtype=float)
         M = N + len(k)
 
+        # Non-finite measurements are excluded from the fit (see below).
+        theta_mask = ~isfinite(theta)
+        k_mask = ~isfinite(k)
+
         if pbounds is None:
             pbounds = get_params(sm)
             if k_s is not None:
                 pbounds = pbounds.drop("k_s")
             else:
-                pbounds.loc["k_s", "p_ini"] = max(k)
-                pbounds.loc["k_s", "p_max"] = max(k) * 10
-            pbounds.loc["theta_s", "p_ini"] = max(theta)
-            pbounds.loc["theta_s", "p_max"] = max(theta) + 0.02
+                # nanmax skips the NaN placeholders of non-finite measurements.
+                k_max = nanmax(where(k_mask, nan, k))
+                pbounds.loc["k_s", "p_ini"] = k_max
+                pbounds.loc["k_s", "p_max"] = k_max * 10
+            theta_max = nanmax(where(theta_mask, nan, theta))
+            pbounds.loc["theta_s", "p_ini"] = theta_max
+            pbounds.loc["theta_s", "p_max"] = theta_max + 0.02
 
         weights = (
             full(M, weights)
@@ -216,12 +236,23 @@ class SoilSample:
         )
 
         if W2 is None:
+            # Compute W2 from finite measurements only; masked entries contribute
+            # 0 to the sums (log10(1.0) == 0 for the k placeholders).
             W2 = (
                 (M - N)
-                * sum(weights[0:N] * theta)
-                / (N * sum(weights[N:M] * npabs(log10(k))))
+                * sum(weights[0:N] * where(theta_mask, 0.0, theta))
+                / (N * sum(weights[N:M] * npabs(log10(where(k_mask, 1.0, k)))))
             )
             logger.debug(f"Computed W2: {W2}")
+
+        if theta_mask.any() or k_mask.any():
+            # Replace non-finite measurements with neutral values and zero their
+            # weights, so they contribute nothing to the residuals.
+            theta = where(theta_mask, 0.0, theta)
+            k = where(k_mask, 1.0, k)
+            weights = weights.copy()
+            weights[0:N] = where(theta_mask, 0.0, weights[0:N])
+            weights[N:M] = where(k_mask, 0.0, weights[N:M])
 
         def get_diff(p: FloatArray) -> FloatArray:
             """Objective function for least squares optimization.
@@ -236,7 +267,7 @@ class SoilSample:
                 est_pars["k_s"] = k_s
             sml = sm(**est_pars)
             theta_diff = sml.theta(h=h) - theta
-            k_diff = log10(sml.k(h=h)) - log10(k)
+            k_diff = log10(clip(sml.k(h=h), 1e-300, None)) - log10(k)
             diff = append(weights[0:N] * theta_diff, weights[N:M] * W1 * W2 * k_diff)
             return diff
 
@@ -257,7 +288,24 @@ class SoilSample:
         if not silent:
             print("SciPy Optimization Result\n", res)
 
-        return sm(**opt_pars)
+        model = sm(**opt_pars)
+
+        # Linearized (Gauss-Newton) covariance of the optimized parameters.
+        n_par = res.x.size
+        try:
+            J = asarray(res.jac, dtype=float)
+            s2 = 2.0 * res.cost / max(res.fun.size - n_par, 1)
+            covariance = s2 * inv(J.T @ J)
+            param_sd = sqrt(clip(diag(covariance), 0.0, None))
+        except LinAlgError:
+            covariance = full((n_par, n_par), nan)
+            param_sd = full(n_par, nan)
+
+        # Duck-typed attributes; SoilModel protocol does not declare them.
+        cast(Any, model).covariance_ = covariance
+        cast(Any, model).param_sd_ = param_sd
+
+        return model
 
     def wosten(self, topsoil: bool = False) -> Genuchten:
         """Pedotransfer function for general soils.
