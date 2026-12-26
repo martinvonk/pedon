@@ -1,6 +1,9 @@
 """Tests for pedon datasets."""
 
+from pathlib import Path
+
 import pytest
+from pandas import read_csv
 
 import pedon as pe
 
@@ -33,8 +36,40 @@ def test_soil_from_name() -> None:
     assert s.model.k_s == 7e5
     assert s.model.theta_r == 0.011
     assert s.model.theta_s == 0.36
-    assert s.model.h_b == 0.112
+    assert s.model.h_b == 11.2
     assert s.model.l == 2.5
+
+
+def test_vs2d_scaling_lengths() -> None:
+    """Lappala et al. (1987), WRI 83-4099, Table 1: h_b 0.82 m, alpha' 0.960 m."""
+    fine_sand = pe.soil.Soil("Fine Sand")
+    assert fine_sand.from_name(pe.Brooks).model.h_b == pytest.approx(82.0)
+    s = pe.soil.Soil("Fine Sand").from_name(pe.Genuchten)
+    assert s.model.alpha == pytest.approx(1 / 96.0, rel=5e-3)
+
+
+def test_soil_from_staring_2001() -> None:
+    """Wösten et al. (2001), Alterra report 153, Table 3, B1 and O1."""
+    s = pe.soil.Soil("B01").from_staring(year="2001")
+    assert s.source == "Staring_2001"
+    assert s.model.k_s == 23.41
+    assert s.model.theta_s == 0.43
+    assert s.model.alpha == 0.0234
+    assert s.model.l == 0.0
+    assert s.model.n == 1.801
+    assert pe.soil.Soil("O01").from_staring(year="2001").model.k_s == 15.22
+
+
+def test_staring_texture_ranges() -> None:
+    """The texture of each Staring soil lies within its own class limits."""
+    path = Path(pe.__file__).parent / "datasets/soilsamples.csv"
+    df = read_csv(path, delimiter=";")
+    df = df[df["source"].str.startswith("Staring")]
+    for col in ("silt_p", "clay_p"):
+        limits = df.dropna(subset=[f"{col} min", f"{col} max"])
+        assert (limits[col] >= limits[f"{col} min"]).all()
+        assert (limits[col] <= limits[f"{col} max"]).all()
+    assert len(df[df["om_p max"].isna()]) == 0
 
 
 def test_soil_from_staring() -> None:
@@ -60,7 +95,15 @@ def test_soil_from_clapp() -> None:
     assert s.model.k_s == 1520.64
     assert s.model.theta_s == 0.395
     assert s.model.h_b == 3.5
-    assert s.model.b == 3.0
+    assert s.model.b == 4.05
+
+
+def test_clapp_b_is_inverse_of_pore_size_index() -> None:
+    """The Clapp dataset stores b and its inverse, which have to agree."""
+    path = Path(pe.__file__).parent / "datasets/soilsamples.csv"
+    clapp = read_csv(path, delimiter=";").query("source == 'Clapp'")
+    assert len(clapp) == 11
+    assert (1 / clapp["b"]).to_numpy() == pytest.approx(clapp["l"].to_numpy(), abs=1e-4)
 
 
 def test_soil_from_rawls() -> None:
