@@ -6,8 +6,7 @@ Thank you for your interest in contributing to the **`pedon` Python package**! W
 
 ### Creating a Good Issue
 
-Before creating an issue, check whether it has already been reported.
-When opening an new issue, please include:
+Before creating an issue, check whether it has already been reported. When opening a new issue, please include:
 
 - A clear and descriptive title
 - A detailed description of the problem or suggestion
@@ -19,13 +18,17 @@ When opening an new issue, please include:
 
 To submit a pull request:
 
-1. Create an issue first
+1. Create an issue first and wait for it to be assigned to you before starting work (unsolicited PRs without an assigned issue may be closed)
 2. Fork the repository
 3. Create a new branch with a meaningful name
 4. Fix the issue
 5. Make your changes and include tests / example notebook if applicable.
 6. Run the test suite to ensure everything works (including type hints and formatting & linting with ruff)
 7. Submit a pull request (PR) with a clear description of what was changed and why.
+
+## AI-Generated Contributions
+
+Contributions to `pedon` generated solely by AI are not welcome and will be rejected. While it is not prohibited to use LLMs as a development tool (e.g., for code completions), contributors must be able to justify and explain any code they submit within reason. The golden rule is that a contribution should be worth more to the project than the time it takes to review it. This is usually not the case if large parts of your PR were written by LLMs.
 
 ## Useful Links
 - `pedon` GitHub Repository: [github.com/martinvonk/pedon](https://github.com/martinvonk/pedon)
