@@ -107,8 +107,20 @@ class SoilSample:
     def from_staring(self, name: str, year: str = "2018") -> Self:
         """Get properties and measurements from Staring series.
 
+        Available years are '1994', '2001' and '2018'. Soil properties are
+        taken from the classification table of the respective report (texture,
+        organic matter, M50); bulk density is only published in the 2001
+        report. Attributes without a published value are left unset (None).
+        The 1987 series is not included: that report predates van Genuchten
+        parameter tables and publishes only tabulated K/theta relations.
+
         References
         ----------
+        Wösten, J. H. M., Veerman, G. J., & Stolte, J. (1994). Waterretentie- en
+        Doorlatendheidskarakteristieken van Boven- en Ondergronden in Nederland: De
+        Staringreeks. Vernieuwde uitgave 1994. Staring Centrum Technisch Document 18,
+        SC-DLO, Wageningen, The Netherlands.
+
         Wösten, J. H. M., Veerman, G. J., de Groot, W. J. M., & Stolte, J. (2001).
         Waterretentie- en Doorlatendheidskarakteristieken van Boven- en Ondergronden in
         Nederland: De Staringreeks. Alterra, Report 153, Wageningen, The Netherlands.
@@ -120,10 +132,10 @@ class SoilSample:
         Wageningen, The Netherlands. doi: 10.18174/512761
 
         """
-        if year not in ("2001", "2018"):
+        if year not in ("1994", "2001", "2018"):
             raise ValueError(
                 f"No Staring series available for year '{year}'"
-                "please use either '2001' or '2018'"
+                " please use one of '1994', '2001' or '2018'"
             )
         path = Path(__file__).parent / "datasets/soilsamples.csv"
         properties = read_csv(path, delimiter=";")
@@ -131,12 +143,10 @@ class SoilSample:
             "name"
         )
 
-        self.silt_p = cast(float, staring_properties.at[name, "silt_p"])
-        self.clay_p = cast(float, staring_properties.at[name, "clay_p"])
-        self.om_p = cast(float, staring_properties.at[name, "om_p"])
-        self.m50 = cast(float, staring_properties.at[name, "m50"])
-        if year == "2001":
-            self.rho = cast(float, staring_properties.at[name, "rho"])
+        for attr in ("silt_p", "clay_p", "om_p", "m50", "rho"):
+            value = staring_properties.at[name, attr]
+            if not isna(value):
+                setattr(self, attr, cast(float, value))
         return self
 
     def fit(
@@ -1621,8 +1631,8 @@ class Soil:
     ) -> Self:
         """Load soil parameters from a CSV database by soil name and model type.
 
-        Available sources include HYDRUS, VS2D, Staring_2001, Staring_2018,
-        Rawls and Clapp.
+        Available sources include HYDRUS, VS2D, Staring_1994,
+        Staring_2001, Staring_2018, Rawls and Clapp.
 
         References
         ----------
@@ -1679,6 +1689,12 @@ class Soil:
         elif (source is not None) and len(sersm) > 1:
             sersm = sersm.query(f"source == '{source}'")
 
+        if len(sersm) == 0:
+            raise ValueError(
+                f"Soil '{self.name}' with model '{smn}' is not available"
+                f" from source '{source}'"
+            )
+
         sers: Any = sersm.iloc[0].copy()
         if isna(sers.at["description"]):
             sers.loc["description"] = sers.at["soil type"]
@@ -1699,13 +1715,20 @@ class Soil:
 
         return names.query(f"soilmodel == '{smn}'").loc[:, "name"].unique().tolist()
 
-    def from_staring(self, year: Literal["2001", "2018"] = "2018") -> Self:
-        """Load soil parameters from the Staring series database."""
-        if year not in ("2001", 2001, "2018", 2018):
-            raise ValueError(f"Year must either be '2001' or '2018', not {year}")
+    def from_staring(self, year: Literal["1994", "2001", "2018"] = "2018") -> Self:
+        """Load soil parameters from the Staring series database.
+
+        Available years are '1994', '2001' and '2018'. Units without
+        published parameters in a given year (e.g. B05 in 1994) are
+        not available for that year.
+        """
+        if year not in ("1994", 1994, "2001", 2001, "2018", 2018):
+            raise ValueError(
+                f"Year must be one of '1994', '2001' or '2018', not {year}"
+            )
 
         year_str = str(year)
-        source: SourceNames = "Staring_2001" if year_str == "2001" else "Staring_2018"
+        source = cast(SourceNames, f"Staring_{year_str}")
         self.from_name(sm=Genuchten, source=source)
         ss = SoilSample().from_staring(name=self.name, year=year_str)
         self.sample = ss

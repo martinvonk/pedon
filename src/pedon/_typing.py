@@ -23,5 +23,11 @@ SoilModelNames = Literal[
 ]
 
 SourceNames = Literal[
-    "HYDRUS", "VS2D", "Staring_2001", "Staring_2018", "Clapp", "Rawls"
+    "HYDRUS",
+    "VS2D",
+    "Staring_1994",
+    "Staring_2001",
+    "Staring_2018",
+    "Clapp",
+    "Rawls",
 ]
