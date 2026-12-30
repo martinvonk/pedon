@@ -3,6 +3,8 @@
 from bisect import bisect_right
 from dataclasses import dataclass, field, fields
 from logging import getLogger
+from math import isfinite as math_isfinite
+from math import log10 as math_log10
 from pathlib import Path
 from typing import Any, Literal, Self, cast
 
@@ -37,6 +39,374 @@ from .soilmodel import Brooks, Genuchten, SoilModel, resolve_soilmodel
 
 logger = getLogger(__name__)
 
+STANDARD_GRAVITY: float = 9.81
+"""Standard gravitational acceleration (m s^-2)."""
+
+WATER_KINEMATIC_VISCOSITY_10C: float = 1.307e-6
+"""Kinematic viscosity of water at 10 °C (m^2 s^-1)."""
+
+
+def _validate_grain_sizes(d10: float, d60: float | None = None) -> float | None:
+    """Validate representative grain diameters and compute uniformity coefficient.
+
+    Parameters
+    ----------
+    d10 : float
+        Grain diameter at 10% finer by mass (m).
+    d60 : float | None, optional
+        Grain diameter at 60% finer by mass (m).
+
+    Returns
+    -------
+    float | None
+        Uniformity coefficient ``U = d60 / d10`` when ``d60`` is provided,
+        otherwise ``None``.
+
+    """
+    if not math_isfinite(d10) or d10 <= 0.0:
+        raise ValueError(f"d10 must be a finite positive value, got {d10}.")
+    if d60 is None:
+        return None
+    if not math_isfinite(d60) or d60 <= 0.0:
+        raise ValueError(f"d60 must be a finite positive value, got {d60}.")
+    if d60 < d10:
+        raise ValueError(f"d60 ({d60}) must be greater than or equal to d10 ({d10}).")
+    return float(d60 / d10)
+
+
+def _validate_fluid_constants(g: float, nu: float) -> None:
+    """Validate gravitational acceleration and kinematic viscosity constants."""
+    if not math_isfinite(g) or g <= 0.0:
+        raise ValueError(f"g must be a finite positive value, got {g}.")
+    if not math_isfinite(nu) or nu <= 0.0:
+        raise ValueError(f"nu must be a finite positive value, got {nu}.")
+
+
+def istomina(d10: float, d60: float) -> float:
+    r"""Estimate effective porosity using the empirical model of Istomina (1957).
+
+    Computes the uniformity coefficient :math:`U = d_{60} / d_{10}` and returns
+    the effective porosity:
+
+    .. math::
+
+        n_e = 0.255 \left(1 + 0.83^{U}\right)
+
+    Parameters
+    ----------
+    d10 : float
+        Grain diameter corresponding to 10% finer by mass (m, or any consistent
+        length unit with ``d60``).
+    d60 : float
+        Grain diameter corresponding to 60% finer by mass (m, or any consistent
+        length unit with ``d10``).
+
+    Returns
+    -------
+    float
+        Estimated effective porosity (dimensionless).
+
+    Raises
+    ------
+    ValueError
+        If ``d10`` or ``d60`` is not finite and positive, or if ``d60 < d10``.
+
+    References
+    ----------
+    Istomina, V. S. (1957). Filtracionnaja ustojcivost gruntov
+    [Die Filterstabilität von Böden]. Gosstrojizdat, Moscow.
+
+    Vuković, M., & Soro, A. (1992). Determination of Hydraulic Conductivity of
+    Porous Media from Grain-Size Composition. Water Resources Publications,
+    Littleton, CO.
+
+    """
+    u = _validate_grain_sizes(d10, d60)
+    assert u is not None
+    return float(0.255 * (1.0 + 0.83**u))
+
+
+def hazen(
+    d10: float,
+    d60: float | None = None,
+    *,
+    n: float | None = None,
+    g: float = STANDARD_GRAVITY,
+    nu: float = WATER_KINEMATIC_VISCOSITY_10C,
+) -> float:
+    r"""Estimate saturated hydraulic conductivity using the Hazen (1892) model.
+
+    Implements the generalized Hazen equation as formulated in Vuković & Soro
+    (1992) and Odong (2007):
+
+    .. math::
+
+        K_s = \frac{g}{\nu} \cdot 6 \times 10^{-4}
+        \cdot \left[1 + 10 (n - 0.26)\right] \cdot d_{10}^2
+
+    When porosity ``n`` is not provided, it is estimated from ``d10`` and
+    ``d60`` using :func:`istomina`.
+
+    Parameters
+    ----------
+    d10 : float
+        Effective grain diameter at 10% finer by mass (m).
+    d60 : float | None, optional
+        Grain diameter at 60% finer by mass (m). Required when ``n`` is
+        ``None``; also used to check the uniformity applicability limit
+        (``U < 5``).
+    n : float | None, optional
+        Soil porosity (dimensionless, ``0.16 < n < 1``). If ``None``, estimated
+        using :func:`istomina`.
+    g : float, optional
+        Gravitational acceleration (m s^-2). Default is ``9.81``.
+    nu : float, optional
+        Kinematic viscosity of water (m^2 s^-1). Default is ``1.307e-6``
+        (water at 10 °C).
+
+    Returns
+    -------
+    float
+        Estimated saturated hydraulic conductivity (m s^-1).
+
+    Raises
+    ------
+    ValueError
+        If required inputs are missing, non-finite, out of physical bounds, or
+        yield a non-positive porosity factor (``n <= 0.16``).
+
+    Notes
+    -----
+    Applicable primarily to uniformly graded sands with
+    ``1e-4 <= d10 <= 3e-3`` m (0.1 to 3.0 mm) and uniformity coefficient
+    ``U = d60 / d10 < 5``. Values outside these bounds emit a warning.
+
+    References
+    ----------
+    Hazen, A. (1892). Some physical properties of sands and gravels, with
+    special reference to their use in filtration. In 24th Annual Report,
+    pp. 539--556. Massachusetts State Board of Health, Boston, MA.
+
+    Vuković, M., & Soro, A. (1992). Determination of Hydraulic Conductivity of
+    Porous Media from Grain-Size Composition. Water Resources Publications,
+    Littleton, CO.
+
+    Odong, J. (2007). Evaluation of empirical formulae for determination of
+    hydraulic conductivity based on grain-size analysis. Journal of American
+    Science, 3(3), 54--60.
+
+    """
+    u = _validate_grain_sizes(d10, d60)
+    _validate_fluid_constants(g, nu)
+
+    if n is None:
+        if d60 is None:
+            raise ValueError(
+                "Either 'd60' or porosity 'n' must be provided for the Hazen method."
+            )
+        porosity = istomina(d10, d60)
+    else:
+        if not math_isfinite(n) or not (0.0 < n < 1.0):
+            raise ValueError(f"Porosity n must be between 0 and 1, got {n}.")
+        porosity = float(n)
+
+    porosity_factor = 1.0 + 10.0 * (porosity - 0.26)
+    if porosity_factor <= 0.0:
+        raise ValueError(
+            f"Porosity n ({porosity}) must be greater than 0.16 for the Hazen "
+            "porosity factor 1 + 10*(n - 0.26) to remain positive."
+        )
+
+    if not (1e-4 <= d10 <= 3e-3):
+        logger.warning(
+            f"d10 ({d10:.3e} m) is outside the Hazen applicability range "
+            "[1e-4, 3e-3] m (0.1 to 3.0 mm)."
+        )
+    if u is not None and u >= 5.0:
+        logger.warning(
+            f"Uniformity coefficient U = d60/d10 ({u:.3g}) exceeds the Hazen "
+            "applicability limit (U < 5)."
+        )
+
+    return float((g / nu) * 6e-4 * porosity_factor * (d10**2))
+
+
+def beyer(
+    d10: float,
+    d60: float,
+    *,
+    g: float = STANDARD_GRAVITY,
+    nu: float = WATER_KINEMATIC_VISCOSITY_10C,
+) -> float:
+    r"""Estimate saturated hydraulic conductivity using the Beyer model.
+
+    Implements the Beyer (1964) / Beyer & Schweiger (1969) empirical relation
+    as compiled in Vuković & Soro (1992) and Odong (2007):
+
+    .. math::
+
+        K_s = \frac{g}{\nu} \cdot 6 \times 10^{-4}
+        \cdot \log_{10}\!\left(\frac{500}{U}\right) \cdot d_{10}^2
+
+    where :math:`U = d_{60} / d_{10}` is the uniformity coefficient.
+
+    Parameters
+    ----------
+    d10 : float
+        Effective grain diameter at 10% finer by mass (m).
+    d60 : float
+        Grain diameter at 60% finer by mass (m).
+    g : float, optional
+        Gravitational acceleration (m s^-2). Default is ``9.81``.
+    nu : float, optional
+        Kinematic viscosity of water (m^2 s^-1). Default is ``1.307e-6``
+        (water at 10 °C).
+
+    Returns
+    -------
+    float
+        Estimated saturated hydraulic conductivity (m s^-1).
+
+    Raises
+    ------
+    ValueError
+        If inputs are non-finite or non-positive, if ``d60 < d10``, or if
+        ``U = d60 / d10 >= 500``.
+
+    Notes
+    -----
+    Applicable primarily to heterogeneous sands with
+    ``6e-5 <= d10 <= 6e-4`` m (0.06 to 0.6 mm) and uniformity coefficient
+    ``1 <= U <= 20``. Values outside these bounds emit a warning.
+
+    References
+    ----------
+    Beyer, W. (1964). Zur Bestimmung der Wasserdurchlässigkeit von Kiesen und
+    Sanden aus der Kornverteilungskurve. Wasserwirtschaft-Wassertechnik, 14(6),
+    165--168.
+
+    Beyer, W., & Schweiger, K. H. (1969). Zur Bestimmung des entwässerbaren
+    Porenanteils der Grundwasserleiter. Wasserwirtschaft-Wassertechnik, 19(2),
+    57--60.
+
+    Vuković, M., & Soro, A. (1992). Determination of Hydraulic Conductivity of
+    Porous Media from Grain-Size Composition. Water Resources Publications,
+    Littleton, CO.
+
+    """
+    u = _validate_grain_sizes(d10, d60)
+    assert u is not None
+    _validate_fluid_constants(g, nu)
+
+    if u >= 500.0:
+        raise ValueError(
+            f"Uniformity coefficient U = d60/d10 ({u:.3g}) must be less than "
+            "500 for the Beyer method."
+        )
+
+    if not (6e-5 <= d10 <= 6e-4):
+        logger.warning(
+            f"d10 ({d10:.3e} m) is outside the Beyer applicability range "
+            "[6e-5, 6e-4] m (0.06 to 0.6 mm)."
+        )
+    if u > 20.0:
+        logger.warning(
+            f"Uniformity coefficient U = d60/d10 ({u:.3g}) exceeds the Beyer "
+            "applicability range (1 <= U <= 20)."
+        )
+
+    return float((g / nu) * 6e-4 * math_log10(500.0 / u) * (d10**2))
+
+
+def kozeny_carman(
+    d10: float,
+    d60: float | None = None,
+    *,
+    n: float | None = None,
+    g: float = STANDARD_GRAVITY,
+    nu: float = WATER_KINEMATIC_VISCOSITY_10C,
+) -> float:
+    r"""Estimate saturated hydraulic conductivity using the Kozeny-Carman model.
+
+    Implements the grain-size Kozeny (1927)--Carman (1956) equation as
+    formulated in Vuković & Soro (1992) and Odong (2007):
+
+    .. math::
+
+        K_s = \frac{g}{\nu} \cdot 8.3 \times 10^{-3}
+        \cdot \frac{n^3}{(1 - n)^2} \cdot d_{10}^2
+
+    When porosity ``n`` is not provided, it is estimated from ``d10`` and
+    ``d60`` using :func:`istomina`.
+
+    Parameters
+    ----------
+    d10 : float
+        Effective grain diameter at 10% finer by mass (m).
+    d60 : float | None, optional
+        Grain diameter at 60% finer by mass (m). Required when ``n`` is
+        ``None``.
+    n : float | None, optional
+        Soil porosity (dimensionless, ``0 < n < 1``). If ``None``, estimated
+        using :func:`istomina`.
+    g : float, optional
+        Gravitational acceleration (m s^-2). Default is ``9.81``.
+    nu : float, optional
+        Kinematic viscosity of water (m^2 s^-1). Default is ``1.307e-6``
+        (water at 10 °C).
+
+    Returns
+    -------
+    float
+        Estimated saturated hydraulic conductivity (m s^-1).
+
+    Raises
+    ------
+    ValueError
+        If required inputs are missing, non-finite, or out of physical bounds.
+
+    Notes
+    -----
+    Not suitable for clayey soils or very coarse gravels (``d10 > 3e-3`` m).
+    Values with ``d10 > 3e-3`` m emit a warning.
+
+    References
+    ----------
+    Kozeny, J. (1927). Über kapillare Leitung des Wassers im Boden.
+    Sitzungsberichte der Akademie der Wissenschaften in Wien,
+    Mathematisch-Naturwissenschaftliche Klasse, Abteilung IIa, 136, 271--306.
+
+    Carman, P. C. (1956). Flow of Gases Through Porous Media. Butterworths
+    Scientific Publications, London.
+
+    Vuković, M., & Soro, A. (1992). Determination of Hydraulic Conductivity of
+    Porous Media from Grain-Size Composition. Water Resources Publications,
+    Littleton, CO.
+
+    """
+    _validate_grain_sizes(d10, d60)
+    _validate_fluid_constants(g, nu)
+
+    if n is None:
+        if d60 is None:
+            raise ValueError(
+                "Either 'd60' or porosity 'n' must be provided for the "
+                "Kozeny-Carman method."
+            )
+        porosity = istomina(d10, d60)
+    else:
+        if not math_isfinite(n) or not (0.0 < n < 1.0):
+            raise ValueError(f"Porosity n must be between 0 and 1, got {n}.")
+        porosity = float(n)
+
+    if d10 > 3e-3:
+        logger.warning(
+            f"d10 ({d10:.3e} m) exceeds the Kozeny-Carman applicability limit "
+            "(d10 <= 3e-3 m)."
+        )
+
+    return float((g / nu) * 8.3e-3 * (porosity**3 / (1.0 - porosity) ** 2) * (d10**2))
+
 
 @dataclass
 class SoilSample:
@@ -67,6 +437,8 @@ class SoilSample:
         Representative grain diameter from sieve curve (m).
     d20 : float | None
         Representative grain diameter from sieve curve (m).
+    d60 : float | None
+        Representative grain diameter at 60% finer from sieve curve (m).
     h : FloatArray | None
         Pressure head measurements (cm).
     k : FloatArray | None
@@ -95,6 +467,9 @@ class SoilSample:
     )
     d20: float | None = (
         None  # d20 representative grain diameter (e.g. from sieve curve) [m]
+    )
+    d60: float | None = (
+        None  # d60 representative grain diameter (e.g. from sieve curve) [m]
     )
     h: FloatArray | None = field(default=None, repr=False)  # pressure head measurement
     k: FloatArray | None = field(
@@ -1587,6 +1962,131 @@ class SoilSample:
             alpha=alpha,
             n=nt,
         )
+
+    def istomina(self) -> float:
+        """Estimate effective porosity using the Istomina (1957) model.
+
+        Uses ``self.d10`` and ``self.d60`` (in meters).
+
+        Returns
+        -------
+        float
+            Estimated effective porosity (dimensionless).
+
+        Raises
+        ------
+        ValueError
+            If ``d10`` or ``d60`` is not set or fails validation.
+
+        See Also
+        --------
+        istomina : Module-level implementation and references.
+
+        """
+        if self.d10 is None or self.d60 is None:
+            raise ValueError("Istomina method requires both 'd10' and 'd60' to be set.")
+        return istomina(d10=self.d10, d60=self.d60)
+
+    def hazen(
+        self,
+        *,
+        n: float | None = None,
+        g: float = STANDARD_GRAVITY,
+        nu: float = WATER_KINEMATIC_VISCOSITY_10C,
+    ) -> float:
+        """Estimate saturated hydraulic conductivity using the Hazen (1892) model.
+
+        Uses ``self.d10`` and (when ``n`` is not provided) ``self.d60`` in meters.
+
+        Parameters
+        ----------
+        n : float | None, optional
+            Soil porosity (dimensionless). If ``None``, estimated via
+            :meth:`istomina` from ``self.d10`` and ``self.d60``.
+        g : float, optional
+            Gravitational acceleration (m s^-2). Default is ``9.81``.
+        nu : float, optional
+            Kinematic viscosity of water (m^2 s^-1). Default is ``1.307e-6``.
+
+        Returns
+        -------
+        float
+            Estimated saturated hydraulic conductivity (m s^-1).
+
+        See Also
+        --------
+        hazen : Module-level implementation and references.
+
+        """
+        if self.d10 is None:
+            raise ValueError("Hazen method requires 'd10' to be set.")
+        return hazen(d10=self.d10, d60=self.d60, n=n, g=g, nu=nu)
+
+    def beyer(
+        self,
+        *,
+        g: float = STANDARD_GRAVITY,
+        nu: float = WATER_KINEMATIC_VISCOSITY_10C,
+    ) -> float:
+        """Estimate saturated hydraulic conductivity using the Beyer model.
+
+        Uses ``self.d10`` and ``self.d60`` (in meters).
+
+        Parameters
+        ----------
+        g : float, optional
+            Gravitational acceleration (m s^-2). Default is ``9.81``.
+        nu : float, optional
+            Kinematic viscosity of water (m^2 s^-1). Default is ``1.307e-6``.
+
+        Returns
+        -------
+        float
+            Estimated saturated hydraulic conductivity (m s^-1).
+
+        See Also
+        --------
+        beyer : Module-level implementation and references.
+
+        """
+        if self.d10 is None or self.d60 is None:
+            raise ValueError("Beyer method requires both 'd10' and 'd60' to be set.")
+        return beyer(d10=self.d10, d60=self.d60, g=g, nu=nu)
+
+    def kozeny_carman(
+        self,
+        *,
+        n: float | None = None,
+        g: float = STANDARD_GRAVITY,
+        nu: float = WATER_KINEMATIC_VISCOSITY_10C,
+    ) -> float:
+        """Estimate saturated hydraulic conductivity using the Kozeny-Carman model.
+
+        Uses ``self.d10`` and (when ``n`` is not provided) ``self.d60`` in meters.
+
+        Parameters
+        ----------
+        n : float | None, optional
+            Soil porosity (dimensionless). If ``None``, estimated via
+            :meth:`istomina` from ``self.d10`` and ``self.d60``.
+        g : float, optional
+            Gravitational acceleration (m s^-2). Default is ``9.81``.
+        nu : float, optional
+            Kinematic viscosity of water (m^2 s^-1). Default is ``1.307e-6``.
+
+        Returns
+        -------
+        float
+            Estimated saturated hydraulic conductivity (m s^-1).
+
+        See Also
+        --------
+        kozeny_carman : Module-level implementation and references.
+
+        """
+        if self.d10 is None:
+            raise ValueError("Kozeny-Carman method requires 'd10' to be set.")
+        return kozeny_carman(d10=self.d10, d60=self.d60, n=n, g=g, nu=nu)
 
 
 @dataclass
