@@ -12,41 +12,41 @@ Sandy Clay;HYDRUS;Genuchten;;Sandy Clay;2.88;0.1;0.38;0.027;1.23;0.5;;;;;;;;;;;;
 Silty Clay;HYDRUS;Genuchten;;Silty Clay;0.48;0.07;0.36;0.005;1.09;0.5;;;;;;;;;;;;;;;;
 Clay;HYDRUS;Genuchten;;Clay;4.8;0.068;0.38;0.008;1.09;0.5;;;;;;;;;;;;;;;;
 B01;Staring_2018;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;31.23;0.02;0.427;0.0217;1.735;0.981;;5;0;7.50;0.01575;;0;10;;;0;15;0.0105;0.0210;1.40;1.70
-B02;Staring_2018;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;83.24;0.02;0.434;0.0216;1.35;7.202;;14;0;7.50;0.01575;;10;18;;;0;15;0.0105;0.0210;1.20;1.60
-B03;Staring_2018;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;19.08;0.02;0.443;0.015;1.51;0.139;;25.50;0;7.50;0.01575;;18;33;;;0;15;0.0105;0.0210;1.10;1.50
-B04;Staring_2018;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;34.88;0.02;0.462;0.0149;1.40;0.295;;41.50;0;7.50;0.01575;;33;50;;;0;15;0.0105;0.0210;1.10;1.50
-B05;Staring_2018;Genuchten;grof zand;Sand;63.65;0.01;0.381;0.0428;1.81;0.024;;0;0;7.50;0.1105;;;;;;0;15;0.0210;0.2000;1.30;1.60
-B06;Staring_2018;Genuchten;keileem;Sand;104.1;0.01;0.385;0.0209;1.24;-1.2;;25;0;7.50;0.1025;;0;50;;;0;15;0.0050;0.2000;1.10;1.60
-B07;Staring_2018;Genuchten;zeer lichte zavel;Sand;14.58;0;0.401;0.0183;1.25;0.952;;0;10;7.50;;;;;8;12;0;15;;;1.20;1.80
-B08;Staring_2018;Genuchten;matig lichte zavel;Sand;3;0.01;0.433;0.0105;1.28;-1.919;;0;15;7.50;;;;;12;18;0;15;;;1.20;1.60
-B09;Staring_2018;Genuchten;zware zavel;Sand;1.75;0;0.43;0.007;1.27;-2.387;;0;21.50;7.50;;;;;18;25;0;15;;;1.20;1.60
-B10;Staring_2018;Genuchten;lichte klei;Clay;3.83;0.01;0.448;0.0128;1.14;4.581;;0;30;7.50;;;;;25;35;0;15;;;1.10;1.60
-B11;Staring_2018;Genuchten;matig zware klei;Clay;6.31;0.01;0.591;0.0216;1.11;-5.549;;0;42.50;7.50;;;;;35;50;0;15;;;0.90;1.70
-B12;Staring_2018;Genuchten;zeer zware klei;Clay;2.25;0.01;0.53;0.0166;1.09;-4.494;;0;75;7.50;;;;;50;100;0;15;;;0.90;1.30
-B13;Staring_2018;Genuchten;zandige leem;Sandy Loam;29.83;0.01;0.416;0.0084;1.44;-1.357;;67.50;0;7.50;;;50;85;;;0;15;;;1;1.60
-B14;Staring_2018;Genuchten;siltige leem;Silt Loam;0.9;0.01;0.417;0.0054;1.30;-0.335;;92.50;0;7.50;;;85;100;;;0;15;;;1.10;1.60
-B15;Staring_2018;Genuchten;venig zand;Peat;87.45;0.01;0.528;0.0237;1.28;-1.478;;0;4;20;;;;;0;8;15;25;;;1;1.30
-B16;Staring_2018;Genuchten;zandig veen en veen;Peat;12.36;0.01;0.786;0.0211;1.28;-1.221;;0;4;62.50;;;;;0;8;25;100;;;0.20;1
-B17;Staring_2018;Genuchten;venige klei;Peat;4.48;0;0.719;0.0191;1.14;0;;0;54;30.50;;;;;8;100;16;45;;;0.90;1.20
-B18;Staring_2018;Genuchten;kleiig veen;Peat;13.14;0;0.765;0.0205;1.15;0;;0;54;47.50;;;;;8;100;25;70;;;0.40;0.80
-O01;Staring_2018;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;22.32;0.01;0.366;0.016;2.16;2.868;;5;0;1.50;0.01575;;0;10;;;0;3;0.0105;0.0210;1.40;1.80
-O02;Staring_2018;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;22.76;0.02;0.387;0.0161;1.52;2.44;;14;0;1.50;0.01575;;10;18;;;0;3;0.0105;0.0210;1.40;1.70
-O03;Staring_2018;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;12.37;0.01;0.34;0.0172;1.70;0;;25.50;0;1.50;0.01575;;18;33;;;0;3;0.0105;0.0210;1.40;1.80
-O04;Staring_2018;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;25.81;0.01;0.364;0.0136;1.49;2.179;;41.50;0;1.50;0.01575;;33;50;;;0;3;0.0105;0.0210;1.40;1.70
-O05;Staring_2018;Genuchten;grof zand;Sand;17.42;0.01;0.337;0.0303;2.89;0.074;;;0;1.50;0.1105;;;;;;0;3;0.0210;0.2000;1.50;1.70
-O06;Staring_2018;Genuchten;keileem;Sand;32.83;0.01;0.333;0.016;1.29;-1.01;;25;0;1.50;0.1025;;0;50;;;0;3;0.0050;0.2000;1.10;1.60
-O07;Staring_2018;Genuchten;beekleem;Sand;37.55;0.01;0.513;0.012;1.15;-2.013;;41.50;0;1.50;0.0100;;33;50;;;0;3;0.0050;0.0105;1;1.70
-O08;Staring_2018;Genuchten;zeer lichte zavel;Sand;8.64;0;0.454;0.0113;1.35;-0.904;;0;10;1.50;;;;;8;12;0;3;;;1.40;1.60
-O09;Staring_2018;Genuchten;matig lichte zavel;Sand;3.77;0;0.458;0.0097;1.38;-1.013;;0;15;1.50;;;;;12;18;0;3;;;1.30;1.70
-O10;Staring_2018;Genuchten;zware zavel;Sand;2.3;0.01;0.472;0.01;1.25;-0.793;;0;21.50;1.50;;;;;18;25;0;3;;;1.30;1.50
-O11;Staring_2018;Genuchten;lichte klei;Clay;2.12;0;0.444;0.0143;1.13;2.357;;0;30;1.50;;;;;25;35;0;3;;;1.30;1.60
-O12;Staring_2018;Genuchten;matig zware klei;Clay;1.08;0.01;0.561;0.0088;1.16;-3.172;;0;42.50;1.50;;;;;35;50;0;3;;;1;1.50
+B02;Staring_2018;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;83.24;0.02;0.434;0.0216;1.349;7.202;;14;0;7.50;0.01575;;10;18;;;0;15;0.0105;0.0210;1.20;1.60
+B03;Staring_2018;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;19.08;0.02;0.443;0.015;1.505;0.139;;25.50;0;7.50;0.01575;;18;33;;;0;15;0.0105;0.0210;1.10;1.50
+B04;Staring_2018;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;34.88;0.02;0.462;0.0149;1.397;0.295;;41.50;0;7.50;0.01575;;33;50;;;0;15;0.0105;0.0210;1.10;1.50
+B05;Staring_2018;Genuchten;grof zand;Sand;63.65;0.01;0.381;0.0428;1.808;0.024;;0;0;7.50;0.1105;;;;;;0;15;0.0210;0.2000;1.30;1.60
+B06;Staring_2018;Genuchten;keileem;Sand;104.1;0.01;0.385;0.0209;1.242;-1.2;;25;0;7.50;0.1025;;0;50;;;0;15;0.0050;0.2000;1.10;1.60
+B07;Staring_2018;Genuchten;zeer lichte zavel;Sand;14.58;0;0.401;0.0183;1.248;0.952;;0;10;7.50;;;;;8;12;0;15;;;1.20;1.80
+B08;Staring_2018;Genuchten;matig lichte zavel;Sand;3;0.01;0.433;0.0105;1.278;-1.919;;0;15;7.50;;;;;12;18;0;15;;;1.20;1.60
+B09;Staring_2018;Genuchten;zware zavel;Sand;1.75;0;0.43;0.007;1.267;-2.387;;0;21.50;7.50;;;;;18;25;0;15;;;1.20;1.60
+B10;Staring_2018;Genuchten;lichte klei;Clay;3.83;0.01;0.448;0.0128;1.135;4.581;;0;30;7.50;;;;;25;35;0;15;;;1.10;1.60
+B11;Staring_2018;Genuchten;matig zware klei;Clay;6.31;0.01;0.591;0.0216;1.107;-5.549;;0;42.50;7.50;;;;;35;50;0;15;;;0.90;1.70
+B12;Staring_2018;Genuchten;zeer zware klei;Clay;2.25;0.01;0.53;0.0166;1.091;-4.494;;0;75;7.50;;;;;50;100;0;15;;;0.90;1.30
+B13;Staring_2018;Genuchten;zandige leem;Sandy Loam;29.83;0.01;0.416;0.0084;1.437;-1.357;;67.50;0;7.50;;;50;85;;;0;15;;;1;1.60
+B14;Staring_2018;Genuchten;siltige leem;Silt Loam;0.9;0.01;0.417;0.0054;1.302;-0.335;;92.50;0;7.50;;;85;100;;;0;15;;;1.10;1.60
+B15;Staring_2018;Genuchten;venig zand;Peat;87.45;0.01;0.528;0.0237;1.282;-1.478;;0;4;20;;;;;0;8;15;25;;;1;1.30
+B16;Staring_2018;Genuchten;zandig veen en veen;Peat;12.36;0.01;0.786;0.0211;1.279;-1.221;;0;4;62.50;;;;;0;8;25;100;;;0.20;1
+B17;Staring_2018;Genuchten;venige klei;Peat;4.48;0;0.719;0.0191;1.137;0;;0;54;30.50;;;;;8;100;16;45;;;0.90;1.20
+B18;Staring_2018;Genuchten;kleiig veen;Peat;13.14;0;0.765;0.0205;1.151;0;;0;54;47.50;;;;;8;100;25;70;;;0.40;0.80
+O01;Staring_2018;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;22.32;0.01;0.366;0.016;2.163;2.868;;5;0;1.50;0.01575;;0;10;;;0;3;0.0105;0.0210;1.40;1.80
+O02;Staring_2018;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;22.76;0.02;0.387;0.0161;1.524;2.44;;14;0;1.50;0.01575;;10;18;;;0;3;0.0105;0.0210;1.40;1.70
+O03;Staring_2018;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;12.37;0.01;0.34;0.0172;1.703;0;;25.50;0;1.50;0.01575;;18;33;;;0;3;0.0105;0.0210;1.40;1.80
+O04;Staring_2018;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;25.81;0.01;0.364;0.0136;1.488;2.179;;41.50;0;1.50;0.01575;;33;50;;;0;3;0.0105;0.0210;1.40;1.70
+O05;Staring_2018;Genuchten;grof zand;Sand;17.42;0.01;0.337;0.0303;2.888;0.074;;0;0;1.50;0.1105;;;;;;0;3;0.0210;0.2000;1.50;1.70
+O06;Staring_2018;Genuchten;keileem;Sand;32.83;0.01;0.333;0.016;1.289;-1.01;;25;0;1.50;0.1025;;0;50;;;0;3;0.0050;0.2000;1.10;1.60
+O07;Staring_2018;Genuchten;beekleem;Sand;37.55;0.01;0.513;0.012;1.153;-2.013;;41.50;0;1.50;0.0100;;33;50;;;0;3;0.0050;0.0150;1;1.70
+O08;Staring_2018;Genuchten;zeer lichte zavel;Sand;8.64;0;0.454;0.0113;1.346;-0.904;;0;10;1.50;;;;;8;12;0;3;;;1.40;1.60
+O09;Staring_2018;Genuchten;matig lichte zavel;Sand;3.77;0;0.458;0.0097;1.376;-1.013;;0;15;1.50;;;;;12;18;0;3;;;1.30;1.70
+O10;Staring_2018;Genuchten;zware zavel;Sand;2.3;0.01;0.472;0.01;1.246;-0.793;;0;21.50;1.50;;;;;18;25;0;3;;;1.30;1.50
+O11;Staring_2018;Genuchten;lichte klei;Clay;2.12;0;0.444;0.0143;1.126;2.357;;0;30;1.50;;;;;25;35;0;3;;;1.30;1.60
+O12;Staring_2018;Genuchten;matig zware klei;Clay;1.08;0.01;0.561;0.0088;1.158;-3.172;;0;42.50;1.50;;;;;35;50;0;3;;;1;1.50
 O13;Staring_2018;Genuchten;zeer zware klei;Clay;9.69;0.01;0.573;0.0279;1.08;-6.091;;0;75;1.50;;;;;50;100;0;3;;;1;1.40
-O14;Staring_2018;Genuchten;zandige leem;Sandy Loam;2.5;0.01;0.394;0.0033;1.62;0.514;;67.50;0;1.50;;;50;85;;;0;3;;;1;1.60
-O15;Staring_2018;Genuchten;siltige leem;Silt Loam;2.79;0.01;0.41;0.0078;1.29;0;;92.50;0;1.50;;;85;100;;;0;3;;;1.10;1.60
-O16;Staring_2018;Genuchten;oligotroof veen;Peat;1.46;0;0.889;0.0097;1.36;-0.665;;0;0;67.50;;;;;;;35;100;;;0.10;0.70
-O17;Staring_2018;Genuchten;mesotroof en eutroof veen;Peat;3.4;0.01;0.849;0.0119;1.27;-1.249;;0;0;67.50;;;;;;;35;100;;;0.10;0.60
-O18;Staring_2018;Genuchten;moerige tussenlaag;Peat;35.95;0.01;0.58;0.0127;1.32;-0.786;;0;0;25;;;;;;;15;35;;;0.80;1.40
+O14;Staring_2018;Genuchten;zandige leem;Sandy Loam;2.5;0.01;0.394;0.0033;1.617;0.514;;67.50;0;1.50;;;50;85;;;0;3;;;1;1.60
+O15;Staring_2018;Genuchten;siltige leem;Silt Loam;2.79;0.01;0.41;0.0078;1.287;0;;92.50;0;1.50;;;85;100;;;0;3;;;1.10;1.60
+O16;Staring_2018;Genuchten;oligotroof veen;Peat;1.46;0;0.889;0.0097;1.364;-0.665;;0;0;67.50;;;;;;;35;100;;;0.10;0.70
+O17;Staring_2018;Genuchten;mesotroof en eutroof veen;Peat;3.4;0.01;0.849;0.0119;1.272;-1.249;;0;0;67.50;;;;;;;35;100;;;0.10;0.60
+O18;Staring_2018;Genuchten;moerige tussenlaag;Peat;35.95;0.01;0.58;0.0127;1.316;-0.786;;0;0;25;;;;;;;15;35;;;0.80;1.40
 Medium Sand;VS2D;Genuchten;;Medium Sand;40000;0.02;0.375;0.0431;3.1;0.5;;;;;;;;;;;;;;;;
 Sandy Loam;VS2D;Genuchten;;Sandy Loam;70;0.15;0.496;0.00847;4.8;0.5;;;;;;;;;;;;;;;;
 Silt Loam;VS2D;Genuchten;;Silt Loam;22.5;0.17;0.43;0.00505;7.0;0.5;;;;;;;;;;;;;;;;
@@ -72,42 +72,72 @@ Hygiene Sandstone;VS2D;Brooks;;Sand;15;0.13;0.25;;;2.9;106;;;;;;;;;;;;;;;
 Adelanto Loam;VS2D;Brooks;;Loam;3.9;0.13;0.42;;;0.51;141;;;;;;;;;;;;;;;
 Limon Silt;VS2D;Brooks;imbibition data;Silt;1.3;0;0.449;;;0.22;33.8;;;;;;;;;;;;;;;
 Yolo Light Clay;VS2D;Brooks;alpha 0.0249 in VS2DRTI;Clay;1.1;0.055;0.495;;;0.25;18.1;;;;;;;;;;;;;;;
-B01;Staring_2001;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;23.41;0.02;0.43;0.0234;1.801;0.000;;7;0;2.50;0.0155;1.55;0;10;;;0;15;0.0105;0.0210;;
-B02;Staring_2001;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;12.52;0.02;0.42;0.0276;1.491;-1.060;;14.50;0;5.50;0.0150;1.40;10;18;;;0;15;0.0105;0.0210;;
-B03;Staring_2001;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;15.42;0.02;0.46;0.0144;1.534;-0.215;;23.50;0;8;0.0135;1.30;18;33;;;0;15;0.0105;0.0210;;
-B04;Staring_2001;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;29.22;0.02;0.46;0.0156;1.406;0.000;;43.50;0;3.50;0.0139;1.30;33;50;;;0;15;0.0105;0.0210;;
-B05;Staring_2001;Genuchten;grof zand;Sand;52.91;0.01;0.36;0.0452;1.933;-0.359;;0;0;2;0.0425;1.45;;;;;0;15;0.0210;0.2000;;
-B06;Staring_2001;Genuchten;keileem;Sand;100.69;0.01;0.38;0.0222;1.238;-1.747;;22;0;4.50;0.0275;1.35;0;50;;;0;15;0.0050;0.2000;;
-B07;Staring_2001;Genuchten;zeer lichte zavel;Sand;14.07;0.00;0.40;0.0194;1.250;-0.802;;0;11;3.50;;1.50;;;8;12;0;15;;;;
-B08;Staring_2001;Genuchten;matig lichte zavel;Sand;2.36;0.01;0.43;0.0099;1.288;-2.244;;0;14;2;;1.40;;;12;18;0;15;;;;
-B09;Staring_2001;Genuchten;zware zavel;Sand;1.54;0.00;0.43;0.0065;1.325;-2.161;;0;21.50;4.50;;1.40;;;18;25;0;15;;;;
-B10;Staring_2001;Genuchten;lichte klei;Clay;0.70;0.01;0.43;0.0064;1.210;-3.884;;0;30.50;3.50;;1.35;;;25;35;0;15;;;;
-B11;Staring_2001;Genuchten;matig zware klei;Clay;4.53;0.01;0.59;0.0195;1.109;-5.901;;0;42.50;9;;1.30;;;35;50;0;15;;;;
-B12;Staring_2001;Genuchten;zeer zware klei;Clay;5.37;0.01;0.54;0.0239;1.094;-5.681;;0;64;4;;1.10;;;50;100;0;15;;;;
-B13;Staring_2001;Genuchten;zandige leem;Sandy Loam;12.98;0.01;0.42;0.0084;1.441;-1.497;;67.50;0;4.50;;1.30;50;85;;;0;15;;;;
-B14;Staring_2001;Genuchten;siltige leem;Silt Loam;0.80;0.01;0.42;0.0051;1.305;0.000;;90;0;3;;1.35;85;100;;;0;15;;;;
-B15;Staring_2001;Genuchten;venig zand;Peat;81.28;0.01;0.53;0.0242;1.280;-1.476;;0;4;18.50;;1.15;;;0;8;15;25;;;;
-B16;Staring_2001;Genuchten;zandig veen en veen;Peat;6.79;0.01;0.80;0.0176;1.293;-2.259;;0;4;54;;0.60;;;0;8;25;100;;;;
-B17;Staring_2001;Genuchten;venige klei;Peat;4.46;0.00;0.72;0.0180;1.140;-0.350;;0;55;25;;1.05;;;8;100;16;45;;;;
-B18;Staring_2001;Genuchten;kleiig veen;Peat;6.67;0.00;0.77;0.0197;1.154;-1.845;;0;45;47.50;;0.60;;;8;100;25;70;;;;
-O01;Staring_2001;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;15.22;0.01;0.36;0.0224;2.286;0.000;;5.50;0;1.50;0.0155;1.60;0;10;;;0;3;0.0105;0.0210;;
-O02;Staring_2001;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;12.68;0.02;0.38;0.0213;1.951;0.168;;13;0;2;0.0140;1.55;10;18;;;0;3;0.0105;0.0210;;
-O03;Staring_2001;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;10.87;0.01;0.34;0.0170;1.717;0.000;;26;0;1;0.0143;1.60;18;33;;;0;3;0.0105;0.0210;;
-O04;Staring_2001;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;9.86;0.01;0.35;0.0155;1.525;0.000;;41.50;0;1;0.0149;1.55;33;50;;;0;3;0.0105;0.0210;;
-O05;Staring_2001;Genuchten;grof zand;Sand;25.00;0.01;0.32;0.0521;2.374;0.000;;0;0;1;0.0310;1.60;;;;;0;3;0.0210;0.2000;;
-O06;Staring_2001;Genuchten;keileem;Sand;33.92;0.01;0.33;0.0162;1.311;-1.330;;22.50;0;4;0.0275;1.35;0;50;;;0;3;0.0050;0.2000;;
-O07;Staring_2001;Genuchten;beekleem;Sand;39.10;0.01;0.51;0.0123;1.152;-2.023;;40;0;2;0.0120;1.35;33;50;;;0;3;0.0050;0.0150;;
-O08;Staring_2001;Genuchten;zeer lichte zavel;Sand;9.08;0.00;0.47;0.0136;1.342;-0.803;;0;9.50;1;;1.50;;;8;12;0;3;;;;
-O09;Staring_2001;Genuchten;matig lichte zavel;Sand;2.23;0.00;0.46;0.0094;1.400;-1.382;;0;14.50;1;;1.50;;;12;18;0;3;;;;
-O10;Staring_2001;Genuchten;zware zavel;Sand;2.12;0.01;0.48;0.0097;1.257;-1.879;;0;20;1.50;;1.40;;;18;25;0;3;;;;
-O11;Staring_2001;Genuchten;lichte klei;Clay;13.79;0.00;0.42;0.0191;1.152;-1.384;;0;30.50;2;;1.45;;;25;35;0;3;;;;
-O12;Staring_2001;Genuchten;matig zware klei;Clay;1.02;0.01;0.56;0.0095;1.158;-4.295;;0;41.50;1.50;;1.25;;;35;50;0;3;;;;
-O13;Staring_2001;Genuchten;zeer zware klei;Clay;4.37;0.01;0.57;0.0194;1.089;-5.955;;0;63.50;1.50;;1.20;;;50;100;0;3;;;;
-O14;Staring_2001;Genuchten;zandige leem;Sandy Loam;1.51;0.01;0.38;0.0030;1.728;-0.292;;67.50;0;1;;1.30;50;85;;;0;3;;;;
-O15;Staring_2001;Genuchten;siltige leem;Silt Loam;3.70;0.01;0.41;0.0071;1.298;0.912;;88.50;0;2;;1.35;85;100;;;0;3;;;;
-O16;Staring_2001;Genuchten;oligotroof veen;Peat;1.07;0.00;0.89;0.0103;1.376;-1.411;;0;0;68;;0.40;;;;;35;100;;;;
-O17;Staring_2001;Genuchten;mesotroof en eutroof veen;Peat;2.93;0.01;0.86;0.0123;1.276;-1.592;;0;0;70;;0.35;;;;;35;100;;;;
-O18;Staring_2001;Genuchten;moerige tussenlaag;Peat;34.45;0.01;0.57;0.0138;1.323;-1.204;;0;0;22.50;;1.10;;;;;15;35;;;;
+B01;Staring_2001;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;23.41;0.02;0.43;0.0234;1.801;0;;7;0;2.50;0.0155;1.55;4;10;;;1;4;0.0140;0.0170;1.40;1.70
+B02;Staring_2001;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;12.52;0.02;0.42;0.0276;1.491;-1.06;;14.50;0;5.50;0.0150;1.40;11;18;;;1;10;0.0125;0.0175;1.20;1.60
+B03;Staring_2001;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;15.42;0.02;0.46;0.0144;1.534;-0.215;;23.50;0;8;0.0135;1.30;18;29;;;3;13;0.0105;0.0165;1.10;1.50
+B04;Staring_2001;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;29.22;0.02;0.46;0.0156;1.406;0;;43.50;0;3.50;0.0139;1.30;37;50;;;2;5;0.0118;0.0160;1.10;1.50
+B05;Staring_2001;Genuchten;grof zand;Sand;52.91;0.01;0.36;0.0452;1.933;-0.359;;0;0;2;0.0425;1.45;;;;;1;3;0.0350;0.0500;1.30;1.60
+B06;Staring_2001;Genuchten;keileem;Sand;100.69;0.01;0.38;0.0222;1.238;-1.747;;22;0;4.50;0.0275;1.35;5;39;;;1;8;0.0150;0.0400;1.10;1.60
+B07;Staring_2001;Genuchten;zeer lichte zavel;Sand;14.07;0;0.4;0.0194;1.25;-0.802;;0;11;3.50;;1.50;;;10;12;1;6;;;1.20;1.80
+B08;Staring_2001;Genuchten;matig lichte zavel;Sand;2.36;0.01;0.43;0.0099;1.288;-2.244;;0;14;2;;1.40;;;12;16;0;4;;;1.20;1.60
+B09;Staring_2001;Genuchten;zware zavel;Sand;1.54;0;0.43;0.0065;1.325;-2.161;;0;21.50;4.50;;1.40;;;18;25;1;8;;;1.20;1.60
+B10;Staring_2001;Genuchten;lichte klei;Clay;0.7;0.01;0.43;0.0064;1.21;-3.884;;0;30.50;3.50;;1.35;;;26;35;1;6;;;1.10;1.60
+B11;Staring_2001;Genuchten;matig zware klei;Clay;4.53;0.01;0.59;0.0195;1.109;-5.901;;0;42.50;9;;1.30;;;35;50;3;15;;;0.90;1.70
+B12;Staring_2001;Genuchten;zeer zware klei;Clay;5.37;0.01;0.54;0.0239;1.094;-5.681;;0;64;4;;1.10;;;51;77;3;5;;;0.90;1.30
+B13;Staring_2001;Genuchten;zandige leem;Sandy Loam;12.98;0.01;0.42;0.0084;1.441;-1.497;;67.50;0;4.50;;1.30;60;75;;;1;8;;;1.00;1.60
+B14;Staring_2001;Genuchten;siltige leem;Silt Loam;0.8;0.01;0.42;0.0051;1.305;0;;90;0;3;;1.35;85;95;;;0;6;;;1.10;1.60
+B15;Staring_2001;Genuchten;venig zand;Peat;81.28;0.01;0.53;0.0242;1.28;-1.476;;0;4;18.50;;1.15;;;2;6;15;22;;;1.00;1.30
+B16;Staring_2001;Genuchten;zandig veen en veen;Peat;6.79;0.01;0.8;0.0176;1.293;-2.259;;0;4;54;;0.60;;;1;7;28;80;;;0.20;1.00
+B17;Staring_2001;Genuchten;venige klei;Peat;4.46;0;0.72;0.018;1.14;-0.35;;0;55;25;;1.05;;;30;80;20;30;;;0.90;1.20
+B18;Staring_2001;Genuchten;kleiig veen;Peat;6.67;0;0.77;0.0197;1.154;-1.845;;0;45;47.50;;0.60;;;10;80;30;65;;;0.40;0.80
+O01;Staring_2001;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;15.22;0.01;0.36;0.0224;2.286;0;;5.50;0;1.50;0.0155;1.60;1;10;;;0;3;0.0105;0.0205;1.40;1.80
+O02;Staring_2001;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;12.68;0.02;0.38;0.0213;1.951;0.168;;13;0;2;0.0140;1.55;10;16;;;1;3;0.0105;0.0175;1.40;1.70
+O03;Staring_2001;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;10.87;0.01;0.34;0.017;1.717;0;;26;0;1;0.0143;1.60;20;32;;;0;2;0.0114;0.0172;1.40;1.80
+O04;Staring_2001;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;9.86;0.01;0.35;0.0155;1.525;0;;41.50;0;1;0.0149;1.55;36;47;;;0;2;0.0128;0.0170;1.40;1.70
+O05;Staring_2001;Genuchten;grof zand;Sand;25;0.01;0.32;0.0521;2.374;0;;0;0;1;0.0310;1.60;;;;;0;2;0.0220;0.0400;1.50;1.70
+O06;Staring_2001;Genuchten;keileem;Sand;33.92;0.01;0.33;0.0162;1.311;-1.33;;22.50;0;4;0.0275;1.35;5;40;;;1;7;0.0150;0.0400;1.10;1.60
+O07;Staring_2001;Genuchten;beekleem;Sand;39.1;0.01;0.51;0.0123;1.152;-2.023;;40;0;2;0.0120;1.35;35;45;;;1;3;0.0100;0.0140;1.00;1.70
+O08;Staring_2001;Genuchten;zeer lichte zavel;Sand;9.08;0;0.47;0.0136;1.342;-0.803;;0;9.50;1;;1.50;;;8;11;0;2;;;1.40;1.60
+O09;Staring_2001;Genuchten;matig lichte zavel;Sand;2.23;0;0.46;0.0094;1.4;-1.382;;0;14.50;1;;1.50;;;12;17;0;2;;;1.30;1.70
+O10;Staring_2001;Genuchten;zware zavel;Sand;2.12;0.01;0.48;0.0097;1.257;-1.879;;0;20;1.50;;1.40;;;18;22;0;3;;;1.30;1.50
+O11;Staring_2001;Genuchten;lichte klei;Clay;13.79;0;0.42;0.0191;1.152;-1.384;;0;30.50;2;;1.45;;;28;33;1;3;;;1.30;1.60
+O12;Staring_2001;Genuchten;matig zware klei;Clay;1.02;0.01;0.56;0.0095;1.158;-4.295;;0;41.50;1.50;;1.25;;;35;48;0;3;;;1.00;1.50
+O13;Staring_2001;Genuchten;zeer zware klei;Clay;4.37;0.01;0.57;0.0194;1.089;-5.955;;0;63.50;1.50;;1.20;;;50;77;0;3;;;1.00;1.40
+O14;Staring_2001;Genuchten;zandige leem;Sandy Loam;1.51;0.01;0.38;0.003;1.728;-0.292;;67.50;0;1;;1.30;60;75;;;0;2;;;1.00;1.60
+O15;Staring_2001;Genuchten;siltige leem;Silt Loam;3.7;0.01;0.41;0.0071;1.298;0.912;;88.50;0;2;;1.35;85;92;;;1;3;;;1.10;1.60
+O16;Staring_2001;Genuchten;oligotroof veen;Peat;1.07;0;0.89;0.0103;1.376;-1.411;;0;0;68;;0.40;;;;;40;96;;;0.10;0.70
+O17;Staring_2001;Genuchten;mesotroof en eutroof veen;Peat;2.93;0.01;0.86;0.0123;1.276;-1.592;;0;0;70;;0.35;;;;;60;80;;;0.10;0.60
+O18;Staring_2001;Genuchten;moerige tussenlaag;Peat;34.45;0.01;0.57;0.0138;1.323;-1.204;;0;0;22.50;;1.10;;;;;15;30;;;0.80;1.40
+B01;Staring_1994;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;17.46;0.01;0.43;0.0249;1.507;-0.14;;5;0;7.5;0.01575;;0;10;;;0;15;0.0105;0.0210;;
+B02;Staring_1994;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;9.65;0.02;0.43;0.0227;1.548;-0.983;;14;0;7.5;0.01575;;10;18;;;0;15;0.0105;0.0210;;
+B03;Staring_1994;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;17.81;0.01;0.45;0.0152;1.412;-0.213;;25.5;0;7.5;0.01575;;18;33;;;0;15;0.0105;0.0210;;
+B04;Staring_1994;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;54.8;0.01;0.42;0.0163;1.559;0.177;;41.5;0;7.5;0.01575;;33;50;;;0;15;0.0105;0.0210;;
+B07;Staring_1994;Genuchten;zeer lichte zavel;Sand;14.07;0;0.4;0.0194;1.25;-0.802;;0;10;7.5;;;;;8;12;0;15;;;;
+B08;Staring_1994;Genuchten;matig lichte zavel;Sand;2.25;0;0.43;0.0096;1.284;-2.733;;0;15;7.5;;;;;12;18;0;15;;;;
+B09;Staring_1994;Genuchten;zware zavel;Sand;1.54;0;0.43;0.0065;1.325;-2.161;;0;21.5;7.5;;;;;18;25;0;15;;;;
+B10;Staring_1994;Genuchten;lichte klei;Clay;1.17;0.01;0.42;0.0118;1.224;-4.795;;0;30;7.5;;;;;25;35;0;15;;;;
+B11;Staring_1994;Genuchten;matig zware klei;Clay;5.26;0;0.6;0.0243;1.111;-5.395;;0;42.5;7.5;;;;;35;50;0;15;;;;
+B12;Staring_1994;Genuchten;zeer zware klei;Clay;15.46;0;0.55;0.0532;1.081;-8.823;;0;75;7.5;;;;;50;100;0;15;;;;
+B14;Staring_1994;Genuchten;siltige leem;Silt Loam;0.8;0.01;0.42;0.0051;1.305;0;;92.5;0;7.5;;;85;100;;;0;15;;;;
+B16;Staring_1994;Genuchten;zandig veen en veen;Peat;13.44;0;0.73;0.0134;1.32;0.534;;0;4;61.5;;;;;0;8;23;100;;;;
+B17;Staring_1994;Genuchten;venige klei;Peat;4.46;0;0.72;0.018;1.14;-0.35;;0;54;30.5;;;;;8;100;16;45;;;;
+B18;Staring_1994;Genuchten;kleiig veen;Peat;6.67;0;0.77;0.0197;1.154;-1.845;;0;54;47.5;;;;;8;100;25;70;;;;
+O01;Staring_1994;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;13.21;0.01;0.36;0.0224;2.167;0;;5;0;1.5;0.01575;;0;10;;;0;3;0.0105;0.0210;;
+O02;Staring_1994;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;15.56;0.02;0.38;0.0214;2.075;0.039;;14;0;1.5;0.01575;;10;18;;;0;3;0.0105;0.0210;;
+O03;Staring_1994;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;18.3;0.01;0.34;0.0211;1.564;-0.522;;25.5;0;1.5;0.01575;;18;33;;;0;3;0.0105;0.0210;;
+O04;Staring_1994;Genuchten;zeer sterk lemig zeer fijn tot matig fijn zand;Sand;53.1;0;0.36;0.0216;1.54;-0.52;;41.5;0;1.5;0.01575;;33;50;;;0;3;0.0105;0.0210;;
+O05;Staring_1994;Genuchten;grof zand;Sand;43.55;0.01;0.32;0.0597;2.059;0.343;;0;0;1.5;0.1105;;;;;;0;3;0.0210;0.2000;;
+O06;Staring_1994;Genuchten;keileem;Sand;5.48;0;0.41;0.0291;1.152;-6.864;;25;0;1.5;0.1025;;0;50;;;0;3;0.0050;0.2000;;
+O08;Staring_1994;Genuchten;zeer lichte zavel;Sand;9.08;0;0.47;0.0136;1.342;-0.803;;0;10;1.5;;;;;8;12;0;3;;;;
+O09;Staring_1994;Genuchten;matig lichte zavel;Sand;2.23;0;0.46;0.0094;1.4;-1.382;;0;15;1.5;;;;;12;18;0;3;;;;
+O10;Staring_1994;Genuchten;zware zavel;Sand;2.22;0;0.49;0.0107;1.28;-2.123;;0;21.5;1.5;;;;;18;25;0;3;;;;
+O11;Staring_1994;Genuchten;lichte klei;Clay;13.79;0;0.42;0.0191;1.152;-1.384;;0;30;1.5;;;;;25;35;0;3;;;;
+O12;Staring_1994;Genuchten;matig zware klei;Clay;1.14;0;0.56;0.0095;1.159;-4.171;;0;42.5;1.5;;;;;35;50;0;3;;;;
+O13;Staring_1994;Genuchten;zeer zware klei;Clay;3.32;0;0.57;0.0171;1.11;-4.645;;0;75;1.5;;;;;50;100;0;3;;;;
+O14;Staring_1994;Genuchten;zandige leem;Sandy Loam;0.36;0;0.38;0.0025;1.686;0.057;;67.5;0;1.5;;;50;85;;;0;3;;;;
+O15;Staring_1994;Genuchten;siltige leem;Silt Loam;3.7;0.01;0.41;0.0071;1.298;0.912;;92.5;0;1.5;;;85;100;;;0;3;;;;
+O16;Staring_1994;Genuchten;oligotroof veen;Peat;1.07;0;0.89;0.0103;1.376;-1.411;;0;0;67.5;;;;;;;35;100;;;;
+O17;Staring_1994;Genuchten;mesotroof en eutroof veen;Peat;2.75;0;0.86;0.0127;1.274;-1.832;;0;0;67.5;;;;;;;35;100;;;;O18;Staring_2001;Genuchten;moerige tussenlaag;Peat;34.45;0.01;0.57;0.0138;1.323;-1.204;;0;0;22.50;;1.10;;;;;15;35;;;;
 Sand;Clapp;Campbell;;Sand;1520.64;;0.395;;;0.24691;3.50;;;;;;;;;;;;;;;;4.05
 Loamy Sand;Clapp;Campbell;;Loamy Sand;1350.72;;0.410;;;0.22831;1.78;;;;;;;;;;;;;;;;4.38
 Sandy Loam;Clapp;Campbell;;Sandy Loam;299.52;;0.435;;;0.20408;7.18;;;;;;;;;;;;;;;;4.9

@@ -27,6 +27,17 @@ def test_sample_staring_2001() -> None:
     assert ss.m50 == 0.0155
 
 
+def test_sample_staring_1994() -> None:
+    """Test loading soil sample from Staring 1994 dataset (Tabel 1 properties)."""
+    ss = pe.soil.SoilSample().from_staring("B01", year="1994")
+    assert ss.silt_p == 5.0
+    assert ss.clay_p == 0.0
+    assert ss.om_p == 7.5
+    assert ss.m50 == 0.01575
+    # the 1994 report has no bulk density table
+    assert ss.rho is None
+
+
 def test_soil_from_name() -> None:
     """Test loading soil from name."""
     s = pe.soil.Soil("Del Monte Sand").from_name(pe.Brooks)
@@ -82,7 +93,7 @@ def test_soil_from_staring() -> None:
     assert s.model.theta_r == 0.01
     assert s.model.theta_s == 0.366
     assert s.model.alpha == 0.016
-    assert s.model.n == 2.16
+    assert s.model.n == 2.163
     assert s.model.l == 2.868
 
 
@@ -125,9 +136,52 @@ def test_soil_from_staring_with_int_year() -> None:
     assert s.source == "Staring_2018"
 
 
+def test_soil_from_staring_2001() -> None:
+    """Staring 2001 hydraulic parameters (Wösten et al., 2001, Tabel 3)."""
+    s = pe.soil.Soil("B01").from_staring(year="2001")
+    assert s.source == "Staring_2001"
+    assert isinstance(s.model, pe.Genuchten)
+    assert s.model.k_s == 23.41
+    assert s.model.theta_r == 0.02
+    assert s.model.theta_s == 0.43
+    assert s.model.alpha == 0.0234
+    assert s.model.n == 1.801
+    assert s.model.l == 0.0
+
+
+def test_soil_from_staring_1994() -> None:
+    """Staring 1994 hydraulic parameters (Wösten et al., 1994, Tabel 2)."""
+    s = pe.soil.Soil("B01").from_staring(year="1994")
+    assert s.source == "Staring_1994"
+    assert isinstance(s.model, pe.Genuchten)
+    assert s.model.k_s == 17.46
+    assert s.model.theta_r == 0.01
+    assert s.model.theta_s == 0.43
+    assert s.model.alpha == 0.0249
+    assert s.model.n == 1.507
+    assert s.model.l == -0.14
+    # properties from the 1994 report Tabel 1 (classification ranges)
+    assert s.sample is not None
+    assert s.sample.silt_p == 5.0
+    assert s.sample.om_p == 7.5
+    assert s.sample.m50 == 0.01575
+    # the 1994 report has no bulk density table
+    assert s.sample.rho is None
+
+
+def test_soil_from_staring_unit_not_available_in_year() -> None:
+    """Units without published parameters in a year raise a clear ValueError."""
+    with pytest.raises(ValueError, match="B05"):
+        pe.soil.Soil("B05").from_staring(year="1994")
+    with pytest.raises(ValueError, match="O18"):
+        pe.soil.Soil("O18").from_staring(year="1994")
+
+
 def test_soil_from_staring_invalid_year() -> None:
     """Invalid Soil.from_staring year should raise a clear ValueError."""
-    with pytest.raises(ValueError, match="Year must either be '2001' or '2018'"):
+    with pytest.raises(
+        ValueError, match="Year must be one of '1994', '2001' or '2018'"
+    ):
         pe.soil.Soil("O01").from_staring(1999)
 
 
