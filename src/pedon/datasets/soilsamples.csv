@@ -50,28 +50,28 @@ O18;Staring_2018;Genuchten;moerige tussenlaag;Peat;35.95;0.01;0.58;0.0127;1.316;
 Medium Sand;VS2D;Genuchten;;Medium Sand;40000;0.02;0.375;0.0431;3.1;0.5;;;;;;;;;;;;;;;;
 Sandy Loam;VS2D;Genuchten;;Sandy Loam;70;0.15;0.496;0.00847;4.8;0.5;;;;;;;;;;;;;;;;
 Silt Loam;VS2D;Genuchten;;Silt Loam;22.5;0.17;0.43;0.00505;7.0;0.5;;;;;;;;;;;;;;;;
-Del Monte Sand;VS2D;Genuchten;20 mesh;Sand;700000;0.036;0.36;0.00142;6.30;0.5;;;;;;;;;;;;;;;;
-Fresno Medium Sand;VS2D;Genuchten;;Sand;40000;0.02;0.375;0.00232;3.10;0.5;;;;;;;;;;;;;;;;
-Unconsolidated Sand;VS2D;Genuchten;;Sand;850;0.051;0.424;0.00134;9.00;0.5;;;;;;;;;;;;;;;;
-Sand;VS2D;Genuchten;;Sand;820;0.069;0.435;0.00326;3.90;0.5;;;;;;;;;;;;;;;;
-Fine Sand;VS2D;Genuchten;G.E. 13 - alpha 0.0104 in VS2DRTI;Sand;210;0.072;0.377;0.0096;6.90;0.5;;;;;;;;;;;;;;;;
-Columbia Sandy Loam;VS2D;Genuchten;;Sandy Loam;70;0.15;0.496;0.0118;4.80;0.5;;;;;;;;;;;;;;;;
-Touchet Silt Loam;VS2D;Genuchten;G.E. 3;Silt Loam;22;0.17;0.43;0.0198;7.00;0.5;;;;;;;;;;;;;;;;
-Hygiene Sandstone;VS2D;Genuchten;;Sand;15;0.15;0.25;0.0126;10.60;0.5;;;;;;;;;;;;;;;;
-Adelanto Loam;VS2D;Genuchten;;Loam;3.9;0.16;0.42;0.0274;2.06;0.5;;;;;;;;;;;;;;;;
-Limon Silt;VS2D;Genuchten;imbibition data;Silt;1.3;0.001;0.449;0.00651;1.30;0.5;;;;;;;;;;;;;;;;
-Yolo Light Clay;VS2D;Genuchten;alpha 0.0249 in VS2DRTI;Clay;1.1;0.175;0.495;0.00401;1.60;0.5;;;;;;;;;;;;;;;;
-Del Monte Sand;VS2D;Brooks;20 mesh;Sand;700000;0.011;0.36;;;2.5;0.112;;;;;;;;;;;;;;;
-Fresno Medium Sand;VS2D;Brooks;;Sand;40000;0;0.375;;;0.84;0.149;;;;;;;;;;;;;;;
-Unconsolidated Sand;VS2D;Brooks;;Sand;850;0.09;0.424;;;4.4;0.114;;;;;;;;;;;;;;;
-Sand;VS2D;Brooks;;Sand;820;0;0.435;;;0.84;0.196;;;;;;;;;;;;;;;
-Fine Sand;VS2D;Brooks;G.E. 13 - alpha 0.0104 in VS2DRTI;Sand;210;0.063;0.377;;;3.7;0.82;;;;;;;;;;;;;;;
-Columbia Sandy Loam;VS2D;Brooks;;Sandy Loam;70;0.11;0.496;;;1.6;0.85;;;;;;;;;;;;;;;
-Touchet Silt Loam;VS2D;Brooks;G.E. 3;Silt Loam;22;0.095;0.43;;;1.7;1.45;;;;;;;;;;;;;;;
-Hygiene Sandstone;VS2D;Brooks;;Sand;15;0.13;0.25;;;2.9;1.06;;;;;;;;;;;;;;;
-Adelanto Loam;VS2D;Brooks;;Loam;3.9;0.13;0.42;;;0.51;1.41;;;;;;;;;;;;;;;
-Limon Silt;VS2D;Brooks;imbibition data;Silt;1.3;0;0.449;;;0.22;0.338;;;;;;;;;;;;;;;
-Yolo Light Clay;VS2D;Brooks;alpha 0.0249 in VS2DRTI;Clay;1.1;0.055;0.495;;;0.25;0.181;;;;;;;;;;;;;;;
+Del Monte Sand;VS2D;Genuchten;20 mesh;Sand;700000;0.036;0.36;0.0704;6.30;0.5;;;;;;;;;;;;;;;;
+Fresno Medium Sand;VS2D;Genuchten;;Sand;40000;0.02;0.375;0.0431;3.10;0.5;;;;;;;;;;;;;;;;
+Unconsolidated Sand;VS2D;Genuchten;;Sand;850;0.051;0.424;0.0746;9.00;0.5;;;;;;;;;;;;;;;;
+Sand;VS2D;Genuchten;;Sand;820;0.069;0.435;0.0307;3.90;0.5;;;;;;;;;;;;;;;;
+Fine Sand;VS2D;Genuchten;G.E. 13 - alpha 0.0104 in VS2DRTI;Sand;210;0.072;0.377;0.0104;6.90;0.5;;;;;;;;;;;;;;;;
+Columbia Sandy Loam;VS2D;Genuchten;;Sandy Loam;70;0.15;0.496;0.00847;4.80;0.5;;;;;;;;;;;;;;;;
+Touchet Silt Loam;VS2D;Genuchten;G.E. 3;Silt Loam;22;0.17;0.43;0.00505;7.00;0.5;;;;;;;;;;;;;;;;
+Hygiene Sandstone;VS2D;Genuchten;;Sand;15;0.15;0.25;0.00794;10.60;0.5;;;;;;;;;;;;;;;;
+Adelanto Loam;VS2D;Genuchten;;Loam;3.9;0.16;0.42;0.00365;2.06;0.5;;;;;;;;;;;;;;;;
+Limon Silt;VS2D;Genuchten;imbibition data;Silt;1.3;0.001;0.449;0.0154;1.30;0.5;;;;;;;;;;;;;;;;
+Yolo Light Clay;VS2D;Genuchten;alpha 0.0249 in VS2DRTI;Clay;1.1;0.175;0.495;0.0249;1.60;0.5;;;;;;;;;;;;;;;;
+Del Monte Sand;VS2D;Brooks;20 mesh;Sand;700000;0.011;0.36;;;2.5;11.2;;;;;;;;;;;;;;;
+Fresno Medium Sand;VS2D;Brooks;;Sand;40000;0;0.375;;;0.84;14.9;;;;;;;;;;;;;;;
+Unconsolidated Sand;VS2D;Brooks;;Sand;850;0.09;0.424;;;4.4;11.4;;;;;;;;;;;;;;;
+Sand;VS2D;Brooks;;Sand;820;0;0.435;;;0.84;19.6;;;;;;;;;;;;;;;
+Fine Sand;VS2D;Brooks;G.E. 13 - alpha 0.0104 in VS2DRTI;Sand;210;0.063;0.377;;;3.7;82;;;;;;;;;;;;;;;
+Columbia Sandy Loam;VS2D;Brooks;;Sandy Loam;70;0.11;0.496;;;1.6;85;;;;;;;;;;;;;;;
+Touchet Silt Loam;VS2D;Brooks;G.E. 3;Silt Loam;22;0.095;0.43;;;1.7;145;;;;;;;;;;;;;;;
+Hygiene Sandstone;VS2D;Brooks;;Sand;15;0.13;0.25;;;2.9;106;;;;;;;;;;;;;;;
+Adelanto Loam;VS2D;Brooks;;Loam;3.9;0.13;0.42;;;0.51;141;;;;;;;;;;;;;;;
+Limon Silt;VS2D;Brooks;imbibition data;Silt;1.3;0;0.449;;;0.22;33.8;;;;;;;;;;;;;;;
+Yolo Light Clay;VS2D;Brooks;alpha 0.0249 in VS2DRTI;Clay;1.1;0.055;0.495;;;0.25;18.1;;;;;;;;;;;;;;;
 B01;Staring_2001;Genuchten;leemarm zeer fijn tot matig fijn zand;Sand;23.41;0.02;0.43;0.0234;1.801;0;;7;0;2.50;0.0155;1.55;4;10;;;1;4;0.0140;0.0170;1.40;1.70
 B02;Staring_2001;Genuchten;zwak lemig zeer fijn tot matig fijn zand;Sand;12.52;0.02;0.42;0.0276;1.491;-1.06;;14.50;0;5.50;0.0150;1.40;11;18;;;1;10;0.0125;0.0175;1.20;1.60
 B03;Staring_2001;Genuchten;sterk lemig zeer fijn tot matig fijn zand;Sand;15.42;0.02;0.46;0.0144;1.534;-0.215;;23.50;0;8;0.0135;1.30;18;29;;;3;13;0.0105;0.0165;1.10;1.50
@@ -138,17 +138,17 @@ O14;Staring_1994;Genuchten;zandige leem;Sandy Loam;0.36;0;0.38;0.0025;1.686;0.05
 O15;Staring_1994;Genuchten;siltige leem;Silt Loam;3.7;0.01;0.41;0.0071;1.298;0.912;;92.5;0;1.5;;;85;100;;;0;3;;;;
 O16;Staring_1994;Genuchten;oligotroof veen;Peat;1.07;0;0.89;0.0103;1.376;-1.411;;0;0;67.5;;;;;;;35;100;;;;
 O17;Staring_1994;Genuchten;mesotroof en eutroof veen;Peat;2.75;0;0.86;0.0127;1.274;-1.832;;0;0;67.5;;;;;;;35;100;;;;
-Sand;Clapp;Campbell;;Sand;1520.64;;0.395;;;0.24691;3.50;;;;;;;;;;;;;;;;3.0
-Loamy Sand;Clapp;Campbell;;Loamy Sand;1350.72;;0.410;;;0.22831;1.78;;;;;;;;;;;;;;;;6.0
-Sandy Loam;Clapp;Campbell;;Sandy Loam;299.52;;0.435;;;0.20408;7.18;;;;;;;;;;;;;;;;9.0
-Silt Loam;Clapp;Campbell;;Silt Loam;62.208;;0.485;;;0.18868;56.6;;;;;;;;;;;;;;;;14.0
-Loam;Clapp;Campbell;;Loam;60.048;;0.451;;;0.18553;14.6;;;;;;;;;;;;;;;;19.0
-Sandy Clay Loam;Clapp;Campbell;;Sandy Clay Loam;54.432;;0.420;;;0.14045;8.63;;;;;;;;;;;;;;;;28.0
-Silty Clay Loam;Clapp;Campbell;;Silty Clay Loam;14.688;;0.477;;;0.12903;14.6;;;;;;;;;;;;;;;;34.0
-Clay Loam;Clapp;Campbell;;Clay Loam;21.168;;0.476;;;0.11737;36.1;;;;;;;;;;;;;;;;34.0
-Sandy Clay;Clapp;Campbell;;Sandy Clay;18.72;;0.426;;;0.09615;6.16;;;;;;;;;;;;;;;;43.0
-Silty Clay;Clapp;Campbell;;Silty Clay;8.928;;0.492;;;0.09615;17.4;;;;;;;;;;;;;;;;49.0
-Clay;Clapp;Campbell;;Clay;11.088;;0.482;;;0.08772;18.6;;;;;;;;;;;;;;;;63.0
+Sand;Clapp;Campbell;;Sand;1520.64;;0.395;;;0.24691;3.50;;;;;;;;;;;;;;;;4.05
+Loamy Sand;Clapp;Campbell;;Loamy Sand;1350.72;;0.410;;;0.22831;1.78;;;;;;;;;;;;;;;;4.38
+Sandy Loam;Clapp;Campbell;;Sandy Loam;299.52;;0.435;;;0.20408;7.18;;;;;;;;;;;;;;;;4.9
+Silt Loam;Clapp;Campbell;;Silt Loam;62.208;;0.485;;;0.18868;56.6;;;;;;;;;;;;;;;;5.3
+Loam;Clapp;Campbell;;Loam;60.048;;0.451;;;0.18553;14.6;;;;;;;;;;;;;;;;5.39
+Sandy Clay Loam;Clapp;Campbell;;Sandy Clay Loam;54.432;;0.420;;;0.14045;8.63;;;;;;;;;;;;;;;;7.12
+Silty Clay Loam;Clapp;Campbell;;Silty Clay Loam;14.688;;0.477;;;0.12903;14.6;;;;;;;;;;;;;;;;7.75
+Clay Loam;Clapp;Campbell;;Clay Loam;21.168;;0.476;;;0.11737;36.1;;;;;;;;;;;;;;;;8.52
+Sandy Clay;Clapp;Campbell;;Sandy Clay;18.72;;0.426;;;0.09615;6.16;;;;;;;;;;;;;;;;10.4
+Silty Clay;Clapp;Campbell;;Silty Clay;8.928;;0.492;;;0.09615;17.4;;;;;;;;;;;;;;;;10.4
+Clay;Clapp;Campbell;;Clay;11.088;;0.482;;;0.08772;18.6;;;;;;;;;;;;;;;;11.4
 Sand;Rawls;Brooks;;Sand;504.0;0.02;0.437;;;0.592;7.26;;;;;;;;;;;;;;;;
 Loamy Sand;Rawls;Brooks;;Loamy Sand;146.64;0.035;0.437;;;0.474;8.69;;;;;;;;;;;;;;;;
 Sandy Loam;Rawls;Brooks;;Sandy Loam;62.16;0.041;0.453;;;0.322;14.66;;;;;;;;;;;;;;;;
